@@ -251,7 +251,7 @@ table.camp{width:100%;border-collapse:collapse;margin:8px 0 14px;font:400 13px v
 </script>
 <script>
 const MISSIONS=[{"id":"REG","name":"Registration","tag":"Adjust · precision","time":"06:40","start":"HIDE","brief":"Register the gun on RP1 (Knob Hill trig). KILO 31 adjusts until a burst lands within 25 m. A successful registration reduces error on every later mission.","legs":[{"type":"REG","fp":"A","obs":"K31","tgt":{"id":"RP1","e":15000,"n":18500,"r":5,"kind":"point","els":1,"desc":"Registration point, Knob Hill trig"},"ammo":"HE","fuze":"PD","adjust":true,"prec":true,"ffe":0,"moc":"WR"}],"sit":"The battery has just occupied the Moss Vale gun area. The meteorological data is two hours old and no gun has fired from here yet.","why":"Register the gun on RP1, the Knob Hill trig, so the battery knows its real error before the battle group needs fire.","win":"RP1 is recorded. Corrections from the registration now apply to every mission you fire today, so later rounds land closer first time.","lose":"Registration was not achieved. Later missions will need longer adjustment, costing time and ammunition."},{"id":"ADJ","name":"Adjust Fire","tag":"Adjust · neutralise","time":"09:15","start":"HIDE","brief":"Enemy infantry platoon in the open. KILO 31 adjusts with HE PD, then fire for effect with 4 rounds VT. Effect required: neutralisation (10%).","legs":[{"type":"ADJ","fp":"A","obs":"K31","tgt":{"id":"AB1002","e":19600,"n":21900,"r":90,"kind":"soft","els":30,"desc":"Infantry platoon in the open"},"ammo":"HE","fuze":"PD","ffeFuze":"VT","adjust":true,"ffe":4,"moc":"WR","req":{"eff":0.1}}],"sit":"A Coy is advancing north of Moss Vale Station. An enemy infantry platoon is moving into the open ground on A Coy's left flank.","why":"Neutralise the platoon (about 10% casualties) so it cannot interfere with A Coy's advance for the next hour.","win":"The platoon has gone to ground and is pulling back. A Coy continues its advance.","lose":"The platoon is still effective and is engaging A Coy's lead section.","events":[{"at":"adj2","type":"move","de":160,"dn":-110}]},{"id":"NEUT","name":"Battery Neutralisation","tag":"FFE · battery · AMC","time":"11:30","start":"HIDE","brief":"Enemy mortar section. Battery fire for effect, 6 rounds per gun, at my command. Guns 2 and 3 fire with you. No adjustment, so register first for best results.","legs":[{"type":"NEUT","fp":"C","obs":"K32","guns":3,"tgt":{"id":"AB1003","e":21400,"n":20200,"r":70,"kind":"light","els":12,"desc":"Mortar section, 4 tubes, dug in"},"ammo":"HE","fuze":"PD","adjust":false,"ffe":6,"moc":"AMC","req":{"eff":0.1}}],"sit":"An enemy mortar section, dug in on the reverse slope, has been shelling C Coy for ten minutes. KILO 32 has it under observation.","why":"Battery fire for effect to neutralise the mortars so C Coy can reorganise. The guns fire at my command so all rounds arrive together.","win":"The mortars have stopped firing. C Coy reports no incoming.","lose":"Mortar fire continues on C Coy.","events":[{"at":"ffe1","type":"gunDown"}]},{"id":"DEST","name":"Destruction","tag":"Adjust · destroy · CB threat","time":"17:48","start":"HIDE","brief":"Enemy C2 node. KILO 32 adjusts precisely, to within 25 m, then you fire for effect with 12 rounds. Effect required: destruction (30%). Enemy counter-battery radar is active: its timer starts with your first round for effect, so displace before it answers.","cb":240,"legs":[{"type":"DEST","fp":"A","obs":"K32","tgt":{"id":"AB1004","e":24600,"n":19800,"r":50,"kind":"light","els":8,"desc":"C2 node, 3 vehicles and antenna farm"},"ammo":"HE","fuze":"PD","adjust":true,"prec":true,"ffe":12,"moc":"WR","req":{"eff":0.3}}],"sit":"Signals intercepts and drone imagery have located an enemy battalion command post. An enemy weapon-locating radar covers the area.","why":"Destroy the command post (about 30% damage) to break enemy command before tonight's attack. Expect counter-battery fire once you fire for effect.","win":"The command post is burning and its radio traffic has stopped.","lose":"The command post is still transmitting. The enemy attack will be coordinated.","events":[{"at":"ffe1","type":"jam"}]},{"id":"SUPP","name":"Immediate Suppression","tag":"Danger close · time standard","time":"14:10","start":"B","brief":"Troops in contact. B Company is 430 m from the enemy, so this is DANGER CLOSE. First round must land within 120 s of the order. No adjustment. Keep every round clear of friendlies.","legs":[{"type":"SUPP","fp":"B","obs":"K31","tgt":{"id":"AB1005","e":18300,"n":17900,"r":50,"kind":"soft","els":10,"desc":"Enemy section in contact"},"ammo":"HE","fuze":"VT","adjust":false,"ffe":4,"moc":"WR","danger":true,"timeStd":120}],"friendly":[{"e":18050,"n":17550,"desc":"B Coy 5 Pl"}],"sit":"B Coy's 5 Platoon is in contact with an enemy section only 430 m away and is pinned down in the open.","why":"Suppress the enemy immediately so 5 Platoon can break contact. This is danger close: every round must stay clear of the platoon.","win":"Enemy fire has slackened under the suppression and 5 Platoon has broken contact.","lose":"5 Platoon is still pinned down under fire."},{"id":"SMK","name":"Smoke Screen","tag":"Smoke · sustain","time":"10:20","start":"HIDE","brief":"Screen the Corrigan ford crossing from enemy observation. Keep all three screen points covered for 150 s. Cycle aim points in the FCS. Each cloud lasts about 100 s.","load":{"HE":18,"SMK":24,"ILL":6},"legs":[{"type":"SMK","fp":"A","obs":"K31","tgt":{"id":"AB1006","e":17300,"n":20250,"r":250,"kind":"screen","els":0,"desc":"Screen line, 3 points, 300 m apart","pts":[{"e":17000,"n":20100},{"e":17300,"n":20250},{"e":17600,"n":20400}]},"ammo":"SMK","fuze":"TIME","adjust":false,"ffe":12,"moc":"WR","req":{"cov":0.7,"dur":150}}],"sit":"B Coy must cross the creek at Corrigan ford in daylight. Enemy observers on the high ground north of the ford can see the crossing.","why":"Screen the crossing for 150 s to blind the observers while the company crosses.","win":"The company crossed behind the screen without casualties.","lose":"Gaps in the screen let the enemy see the crossing, and the company took fire."},{"id":"ILL","name":"Illumination","tag":"Night · continuous illum","time":"21:00","night":true,"start":"HIDE","brief":"Night. Provide continuous illumination over a suspected enemy patrol for 150 s. Each flare burns about 50 s, so time the next round before the last one dies.","legs":[{"type":"ILL","fp":"C","obs":"K31","tgt":{"id":"AB1007","e":19000,"n":20800,"r":200,"kind":"area","els":0,"desc":"Suspected enemy patrol, re-entrant"},"ammo":"ILL","fuze":"TIME","adjust":false,"ffe":6,"moc":"WR","req":{"cov":0.8,"dur":150}}],"sit":"Night. Listening posts report movement in a re-entrant between A and B Coy, possibly an enemy patrol probing the gap.","why":"Light the area continuously for 150 s so KILO 31 can identify the patrol and bring fire onto it.","win":"The patrol was caught under the flares and withdrew.","lose":"The light lapsed and the patrol slipped away in the dark."},{"id":"MRSI","name":"MRSI","tag":"Multiple rounds simultaneous impact","time":"07:05","start":"HIDE","brief":"Enemy SP gun section. Fire a 3-round MRSI: round 1 goes high with the longest time of flight. The FCS then lays each following round on a flatter trajectory with a shorter time of flight, so all three land together. Fire each round on its cue. Spread must be 3 s or less and the target neutralised (10%).","cb":150,"legs":[{"type":"MRSI","fp":"A","obs":"K31","tgt":{"id":"AB1008","e":14500,"n":18000,"r":60,"kind":"light","els":6,"desc":"Enemy SP gun section, 2 guns"},"ammo":"HE","fuze":"PD","adjust":false,"ffe":3,"moc":"MRSI","req":{"lay":2,"spread":3}}],"sit":"An enemy self-propelled gun section is firing on the battle group's echelon area.","why":"One gun, three rounds, one moment of impact: the crews get no warning to take cover. Neutralise the section.","win":"Surprise was complete. All three rounds arrived together and the section has stopped firing.","lose":"The rounds arrived spread out, so the crews took cover after the first one."},{"id":"TOT","name":"Battery Time on Target","tag":"TOT · battery","time":"05:25","start":"HIDE","brief":"H-Hour fire plan. The battery fires so every round lands at the TOT. The FCS shows your fire time from the time of flight. First impact must be within 3 s of the TOT.","legs":[{"type":"TOT","fp":"C","obs":"K32","guns":3,"tgt":{"id":"AB1009","e":22200,"n":24600,"r":120,"kind":"soft","els":40,"desc":"Enemy company assembly area"},"ammo":"HE","fuze":"VT","adjust":false,"ffe":3,"moc":"TOT","tot":200,"req":{"eff":0.1,"tot":3}}],"sit":"H-Hour for the battle group attack on Tarrin. An enemy company is still in its assembly area on the approach.","why":"All three guns land together at the time on target to neutralise the company the moment the attack starts.","win":"The assembly area was hit as one, and the attack went in against light resistance.","lose":"The fire was not concentrated in time, and the enemy company was alerted.","events":[{"at":"tot","type":"totShift","dt":60}]},{"id":"SCOOT","name":"Shoot and Scoot","tag":"2 targets · 2 FPs · CB","time":"18:12","start":"HIDE","brief":"Raid. Engage AB1010 from FP A, then march order and displace to FP B before counter-battery fire arrives. Engage AB1011 from FP B and displace again.","cb":75,"legs":[{"type":"SCOOT","fp":"A","obs":"K31","tgt":{"id":"AB1010","e":20100,"n":19100,"r":60,"kind":"light","els":8,"desc":"Logistics vehicles halted"},"ammo":"HE","fuze":"PD","adjust":false,"ffe":4,"moc":"WR","req":{"lay":2}},{"type":"SCOOT","fp":"B","obs":"K32","tgt":{"id":"AB1011","e":23300,"n":21400,"r":60,"kind":"light","els":8,"desc":"Air defence radar and launcher"},"ammo":"HE","fuze":"PD","adjust":false,"ffe":4,"moc":"WR","req":{"lay":2}}],"sit":"Raid. Enemy logistics vehicles have halted on the main road and an air defence radar has set up behind them. Enemy counter-battery fire answers in about 75 s.","why":"Hit each target, then move before the counter-battery fire lands. Keeping the gun alive matters as much as the effect.","win":"Both targets were hit and the gun survived to fire again.","lose":"The raid did not achieve its effect, or the gun was caught by counter-battery fire."},{"id":"DEG","name":"Degraded Operations","tag":"FCS fault · voice · check fire","time":"12:50","start":"HIDE","brief":"Your FCS has failed and the data link is down. The CP sends gun data by voice: enter AZ, QE and charge by hand. Expect a CHECK FIRING when aircraft transit the ACA.","deg":{"fcs":true,"comms":true},"events":[{"at":"ffe1","type":"checkfire","dur":25}],"legs":[{"type":"DEG","fp":"C","obs":"K31","tgt":{"id":"AB1012","e":20500,"n":21200,"r":80,"kind":"soft","els":20,"desc":"Enemy platoon digging in"},"ammo":"HE","fuze":"PD","adjust":true,"ffe":4,"moc":"AMC","req":{"eff":0.1}}],"sit":"Electronic attack has knocked out your FCS and data link. An enemy platoon is digging in above C Coy's route forward.","why":"Neutralise the platoon using voice orders and manual laying. Aircraft use ACA SABRE, so expect a check firing.","win":"The platoon has abandoned its position and C Coy's route is clear.","lose":"The platoon is still dug in above C Coy's route."},{"id":"DF","name":"Direct Fire","tag":"Sight · LRF · close defence","time":"16:30","start":"HIDE","brief":"Enemy armour is closing on the gun area from the north. Occupy FP D and go into action. Red brackets and the compass show each tank. Drill: open the Sight (V), turn toward a tank, press LRF (L) to lase it, press LAY (G) so the FCS lays the gun with superelevation and lead, then FIRE (Space). Hit 4 targets within 240 s.","legs":[{"type":"DF","fp":"D","tgt":{"id":"DF","e":0,"n":0,"r":0,"kind":"df","els":6,"desc":"6 armour targets, 250 to 550 m"},"ammo":"HE","fuze":"PD","adjust":false,"ffe":0,"moc":"WR","timeStd":240,"req":{"hits":4}}],"sit":"Enemy armour has broken through the screen and is closing on the gun area from the north.","why":"Defend the gun area: the AS9 engages over open sights to break up the attack.","win":"The armour attack was broken up short of the gun area.","lose":"The armour reached the gun area."}];
-const BUILD={"v":"9.56.1","c":"0022912"};
+const BUILD={"v":"9.57.0","c":"8debd21"};
 /* ================= util ================= */
 const $=i=>document.getElementById(i),cl=(v,a,b)=>Math.max(a,Math.min(b,v)),D=Math.PI/180,wr=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const MIL=3200/Math.PI,wm=m=>((m%6400)+6400)%6400,dm_=m=>{m=wm(m);return m>3200?m-6400:m};
@@ -329,7 +329,47 @@ tg.setAttribute('color',new THREE.BufferAttribute(cols,3));
 function noiseTex(sz,f,rep){const c=document.createElement('canvas');c.width=c.height=sz;const g=c.getContext('2d'),im=g.createImageData(sz,sz);for(let i=0;i<sz*sz;i++){const v=f(i%sz,Math.floor(i/sz));im.data[i*4]=im.data[i*4+1]=im.data[i*4+2]=v;im.data[i*4+3]=255}g.putImageData(im,0,0);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep,rep);t.anisotropy=8;return t}
 const detTex=noiseTex(256,(x,y)=>200+40*(vn(x*.25,y*.25)-.5)+45*(Math.random()-.5)+(Math.random()<.03?-60:0),220);
 const ter=new THREE.Mesh(tg,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.97,map:detTex}));ter.receiveShadow=true;sc.add(ter);
-function crater(x,z,r,dp){const ca=tg.attributes.color;for(let j=Math.max(0,Math.floor((z+HALF-r)/CELL));j<=Math.min(SEG,Math.ceil((z+HALF+r)/CELL));j++)for(let i=Math.max(0,Math.floor((x+HALF-r)/CELL));i<=Math.min(SEG,Math.ceil((x+HALF+r)/CELL));i++){const d=Math.hypot(-HALF+i*CELL-x,-HALF+j*CELL-z);if(d<r){const k=j*GN+i,f=1-d/r;gh[k]-=dp*f*f;tp.setY(k,gh[k]);ca.setXYZ(k,ca.getX(k)*(1-.7*f)+.02*f,ca.getY(k)*(1-.7*f)+.015*f,ca.getZ(k)*(1-.7*f)+.01*f)}}tp.needsUpdate=true;ca.needsUpdate=true;tg.computeVertexNormals()}
+function crater(x,z,r,dp){const ca=tg.attributes.color;for(let j=Math.max(0,Math.floor((z+HALF-r)/CELL));j<=Math.min(SEG,Math.ceil((z+HALF+r)/CELL));j++)for(let i=Math.max(0,Math.floor((x+HALF-r)/CELL));i<=Math.min(SEG,Math.ceil((x+HALF+r)/CELL));i++){const d=Math.hypot(-HALF+i*CELL-x,-HALF+j*CELL-z);if(d<r){const k=j*GN+i,f=1-d/r;gh[k]-=dp*f*f;tp.setY(k,gh[k]);ca.setXYZ(k,ca.getX(k)*(1-.7*f)+.02*f,ca.getY(k)*(1-.7*f)+.015*f,ca.getZ(k)*(1-.7*f)+.01*f)}}const b=tBox(x,z,r);if(dp){tNorm(b);tUp(tp,b,1);ribCut(x,z,r*(1-Math.sqrt(Math.min(1,RIBD/dp))))}tUp(ca,b)}
+/* ---------- P10-A (Brenton 2026-11-29): terrain edits redraw only the touched patch ----------
+   tBox: the vertex rows/columns a circle touches. tNorm: normals of the vertices around it, the same area-weighted face sums as
+   computeVertexNormals (so no seam). tUp: uploads only the rows touched (updateRange), merged with an edit still waiting this frame;
+   an upload someone else asked for in full stays full */
+const tBox=(x,z,r)=>[Math.max(0,Math.floor((x+HALF-r)/CELL)),Math.min(SEG,Math.ceil((x+HALF+r)/CELL)),Math.max(0,Math.floor((z+HALF-r)/CELL)),Math.min(SEG,Math.ceil((z+HALF+r)/CELL))];
+function tNorm(b){const p=tp.array,n=tg.attributes.normal.array,i0=Math.max(0,b[0]-1),i1=Math.min(SEG,b[1]+1),j0=Math.max(0,b[2]-1),j1=Math.min(SEG,b[3]+1);
+ for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const k=(j*GN+i)*3;n[k]=n[k+1]=n[k+2]=0}
+ const add=(a,b_,c)=>{const ax=p[a*3],ay=p[a*3+1],az=p[a*3+2],bx=p[b_*3],by=p[b_*3+1],bz=p[b_*3+2],cbx=p[c*3]-bx,cby=p[c*3+1]-by,cbz=p[c*3+2]-bz,abx=ax-bx,aby=ay-by,abz=az-bz,
+  nx=cby*abz-cbz*aby,ny=cbz*abx-cbx*abz,nz=cbx*aby-cby*abx;for(const v of[a,b_,c]){const vi=v%GN,vj=(v-vi)/GN;if(vi<i0||vi>i1||vj<j0||vj>j1)continue;n[v*3]+=nx;n[v*3+1]+=ny;n[v*3+2]+=nz}};
+ for(let j=Math.max(0,j0-1);j<=Math.min(SEG-1,j1);j++)for(let i=Math.max(0,i0-1);i<=Math.min(SEG-1,i1);i++){const a=i+GN*j,b_=i+GN*(j+1),c=i+1+GN*(j+1),d=i+1+GN*j;add(a,b_,d);add(b_,c,d)}
+ for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const k=(j*GN+i)*3,l=Math.hypot(n[k],n[k+1],n[k+2])||1;n[k]/=l;n[k+1]/=l;n[k+2]/=l}
+ tUp(tg.attributes.normal,b,1)}
+const TUA=[];
+function tUp(a,b,pad){const j0=Math.max(0,b[2]-(pad||0)),j1=Math.min(SEG,b[3]+(pad||0)),s=a.itemSize,o=j0*GN*s,e=(j1+1)*GN*s,u=a.updateRange;
+ if(!a._tu){a._tu=1;TUA.push(a)}
+ if(a._pv!==a.version){u.offset=0;u.count=-1;a._full=1}
+ else if(!a._up){if(!a._full){const e0=u.offset+u.count;u.offset=Math.min(u.offset,o);u.count=Math.max(e0,e)-u.offset}}
+ else{u.offset=o;u.count=e-o;a._full=0}
+ a._up=0;a.needsUpdate=true;a._pv=a.version}
+/* the terrain is drawn (or shadow-drawn) only after three.js has uploaded what was waiting */
+ter.onBeforeRender=()=>{for(const a of TUA)a._up=1};
+/* data textures with one texel per terrain vertex (grass): rows j0..j1 go up at once with texSubImage2D (falls back to a full upload) */
+const tTexP=new THREE.DataTexture(new Float32Array(4),1,1,THREE.RGBAFormat,THREE.FloatType);
+function tTex(t,b){if(!rd.copyTextureToTexture||t.version===0){t.needsUpdate=true;return}const j0=b[2],j1=b[3];tTexP.format=t.format;tTexP.type=t.type;
+ tTexP.image={width:GN,height:j1-j0+1,data:t.image.data.subarray(j0*GN*4,(j1+1)*GN*4)};rd.copyTextureToTexture(new THREE.Vector2(0,j0),tTexP,t)}
+/* ---------- P10-A (Brenton 2026-11-29): destroyable roads ----------
+   Road and track ribbons sit 7 cm over the ground they were built on. Where a crater or rut lowers the ground more than RIBD, the
+   ribbon's triangles there are removed (the bare cratered ground shows) and, for roads and tracks the AS9 drives on (TRK), that
+   circle counts as off-road (trkGone, 25-v4 drive model). Enemy route planning is unchanged */
+const RIBD=.15,RIBS=[],TCUT={};
+function ribAdd(m,trk){RIBS.push(m);m.userData.rib={trk,g:null}}
+const ribLive=m=>{let o=m;for(let i=0;i<4&&o;i++){if(o===sc)return true;o=o.parent}return false};
+function ribGrid(m){const R=m.userData.rib;if(R.g)return R.g;const G=new Map(),ix=m.geometry.index.array,p=m.geometry.attributes.position.array;
+ for(let t=0;t<ix.length/3;t++){const v=ix[t*3];const k=Math.floor(p[v*3]/20)+','+Math.floor(p[v*3+2]/20);if(!G.has(k))G.set(k,[]);G.get(k).push(t)}return R.g=G}
+function ribCut(x,z,r){if(!(r>0))return;for(let q=RIBS.length-1;q>=0;q--){const m=RIBS[q];if(!ribLive(m)){RIBS.splice(q,1);continue}
+ const G=ribGrid(m),ix=m.geometry.index.array,p=m.geometry.attributes.position.array;let hit=0;
+ for(let cx=Math.floor((x-r)/20)-1;cx<=Math.floor((x+r)/20)+1;cx++)for(let cz=Math.floor((z-r)/20)-1;cz<=Math.floor((z+r)/20)+1;cz++){const L=G.get(cx+','+cz);if(!L)continue;
+  for(const t of L){const a=ix[t*3],b=ix[t*3+1],c=ix[t*3+2];if(a===b&&b===c)continue;for(const v of[a,b,c])if(Math.hypot(p[v*3]-x,p[v*3+2]-z)<r){ix[t*3+1]=ix[t*3+2]=a;hit=1;break}}}
+ if(hit){m.geometry.index.needsUpdate=true;if(m.userData.rib.trk){const k=Math.floor(x/40)+','+Math.floor(z/40);(TCUT[k]=TCUT[k]||[]).push([x,z,r])}}}}
+const trkGone=(x,z)=>{const cx=Math.floor(x/40),cz=Math.floor(z/40);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const L=TCUT[(cx+i)+','+(cz+j)];if(L)for(const c of L)if(Math.hypot(c[0]-x,c[1]-z)<c[2])return true}return false};
 /* water surface with moving ripples */
 const ripTex=noiseTex(256,(x,y)=>128+90*(vn(x*.08,y*.3)-.5)+40*(vn(x*.3+5,y*.6)-.5),40);
 const wMat=new THREE.MeshStandardMaterial({color:LIN(0x3c5a52),transparent:true,opacity:.86,roughness:.12,metalness:.35,bumpMap:ripTex,bumpScale:.35});
@@ -342,7 +382,7 @@ const trkMat=new THREE.MeshStandardMaterial({map:rutTex,transparent:true,depthWr
 const roadMat=trkMat.clone();roadMat.color=LIN(0x8c8577);
 const TRKM=[];function trkMesh(){TRKM.forEach(m=>{sc.remove(m);m.geometry.dispose()});TRKM.length=0;TRK.forEach(t=>{const P=t.pts,pos=[],uv=[],idx=[];let L_=0;for(let i=0;i<P.length;i++){const a=P[Math.max(0,i-1)],b=P[Math.min(P.length-1,i+1)],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)||1,hw=GRADE[t.gr].w,nx=-dz/l*hw,nz=dx/l*hw;if(i)L_+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);
  for(const s of[-1,1]){const x=P[i][0]+nx*s,z=P[i][1]+nz*s;pos.push(x,Math.max(H(x,z),WL-1)+.07,z);uv.push(s<0?0:1,L_/6)}if(i){const k=i*2;idx.push(k-2,k-1,k,k-1,k+1,k)}}
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();const m=new THREE.Mesh(g,t.gr==='road'?roadMat:trkMat);m.receiveShadow=true;sc.add(m);TRKM.push(m)})}trkMesh();
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();const m=new THREE.Mesh(g,t.gr==='road'?roadMat:trkMat);m.receiveShadow=true;sc.add(m);TRKM.push(m);ribAdd(m,1)});for(const k in TCUT)delete TCUT[k]}trkMesh();
 const M_=(c,r=.8,m=.15)=>new THREE.MeshStandardMaterial({color:LIN(c),roughness:r,metalness:m});
 const obs=[],dm=new THREE.Object3D();
 const okSpot=(x,z,clr)=>!FL.some(s=>Math.hypot(x-s[0],z-s[1])<38)&&trackNear(x,z).d>clr&&creekD(x,z)>(clr>3?16:9)&&H(x,z)>WL+.3;
@@ -585,6 +625,7 @@ let px=0,pz=0,psi=Math.PI/2,v=0,pit=0,rol=0,elev=TRAVEL_EL,camYaw=Math.PI/2,camW
 const DMG=[],MARKS=[];let impT=-9,fouT=-9,touch=false; /* collision impacts & hull marks (24a-collision.js) */
 let layLive=()=>st==='ACTION'; /* the gun lays and fires (BGGB Fire on the move widens it to the sight in travel order) */
 let vGnd=(x,z)=>H(x,z); /* ground under the AS9's wheels; structures it can drive onto raise it (r80 rail crossings) */
+let laySrc=null;const handLay=()=>{if(sight)laySrc='sight'}; /* P10-A: how the gun was last laid ('sight' hand aim, 'lrf', 'data'); BGGB picks the round type by it (r16) */
 let st='TRAVEL',stT=0,layOn=false,layB=0,layQ=0,sup=0,lased=null,sight=0,fine=0;
 let am=0,fz='PD',chSel=0,hiAng=false,aim=null,night=0,ammo={HE:36,SMK:6,ILL:6};
 let lastCorr=null,misfireNext=false,mfUntil=0,TUT=null,apB=0;
@@ -622,14 +663,16 @@ function msg(from,body,o={}){const voiceOnly=DEG.comms&&from!==ME;const m={t:T,c
  if(curTab==='net')renderNet()}
 /* ================= targets & effects ================= */
 function mkTarget(t,owner){const o={...t,owner,els:[]};for(let i=0;i<(t.els||0);i++){const a=Math.random()*6.283,r=Math.sqrt(Math.random())*t.r;o.els.push({e:t.e+Math.cos(a)*r,n:t.n+Math.sin(a)*r,dmg:0,dead:false})}TGT.push(o);return o}
-const effPct=t=>t.els.length?t.els.filter(e=>e.dead).length/t.els.length:0;
+let effPct=t=>t.els.length?t.els.filter(e=>e.dead).length/t.els.length:0;
 function applyHE(p,fuze){const k=[];for(const t of TGT){if(!t.els.length)continue;const lr=((LR[t.kind]||LR.soft)[fuze]||20)*rUp('dmg');if(dst(p,t)>t.r+lr)continue;for(const e of t.els){if(e.dead)continue;const d=dst(p,e);if(d<lr){const pk=(1-(d/lr)**2)*.85;if(Math.random()<pk){e.dead=true;k.push(e)}}}}return k}
 /* ================= firing ================= */
 function curSol(){if(!aim)return null;const g=gunG(),R=dst(g,aim);const s=bestSol(R,hiAng,chSel);return s?{...s,b:brg(g,aim)}:{R,b:brg(g,aim),none:true}}
 function chUse(){if(M&&M.cur&&M.cur.mrsi&&M.cur.mrsi.idx<M.cur.mrsi.plan.length)return M.cur.mrsi.plan[M.cur.mrsi.idx].c;if(chSel)return chSel;const s=curSol();return s&&!s.none?s.c:4}
 let layQd=0;function doLay(){if(dfOn())return dfLay();if(st==='DEPLOY'){layQd=1;return toast('Lay queued: the gun lays as soon as it is in action')}if(st!=='ACTION')return toast('Gun must be in action to lay');if(DEG.fcs)return toast('FCS fault: enter AZ and QE by hand in the FCS panel');if(M&&M.cur&&M.cur.mrsi&&M.cur.mrsi.idx<M.cur.mrsi.plan.length){layMrsi(M.cur);beep(660);return}const s=curSol();if(!s)return toast('No target data. Set an aim point first');if(s.none)return toast('Out of range for selected charge/angle');
- layB=s.b;layQ=s.q;layOn=true;chSel=chSel||0;beep(660);if(curTab==='fcs')renderFcs()}
-function setManual(b,q,c){layB=wm(b);layQ=cl(q,TRAVEL_EL*D*MIL,QMAX);if(c)chSel=c;layOn=true}
+ layB=s.b;layQ=s.q;layOn=true;laySrc='data';chSel=chSel||0;beep(660);if(curTab==='fcs')renderFcs()}
+function setManual(b,q,c){layB=wm(b);layQ=cl(q,TRAVEL_EL*D*MIL,QMAX);if(c)chSel=c;layOn=true;laySrc='data'}
+/* direct round or indirect: the trainer keeps the QE rule (and its DF drill); BGGB decides by lay method (r16) */
+let dfShot=q=>q<89||(q<300&&M&&M.cur&&M.cur.L.type==='DF');
 const laid=()=>layOn&&st==='ACTION'&&Math.abs(dm_(gunBrg()-layB))<1.5&&Math.abs(gunQE()-layQ)<1.5;
 function toast(t){const b=$('banner');bnrTop();b.innerHTML='<span class="f">CREW</span> '+esc(t);b.className='';b.style.opacity=1;clearTimeout(b._t);b._t=setTimeout(()=>b.style.opacity=0,4000)}
 let flyK=()=>1; /* flight time factor of our rounds (BGGB Shell speed ammo): indirect timers, and direct fire sight rounds fly the same path faster (r16 h.tk, dfSol lead) */
@@ -641,7 +684,7 @@ function fire(){aud();if(!layLive())return toast(st==='TRAVEL'?'Not in action. H
  ammo[a]--;burst=T-lastShot<10?burst+1:1;lastShot=T;rl=(burst<3?5:8)/rUp('rld');ft=0;muzzleSmoke();kick();blastRing();shake=1;sfx(0);
  veh.updateMatrixWorld(true);mz.getWorldPosition(V3);mz.getWorldQuaternion(Q4);
  const q=gunQE(),b=gunBrg();shotN++;
- if(q<89||(q<300&&M&&M.cur&&M.cur.L.type==='DF')){/* DF drill: a tank up a slope can need more than 89 mils */const d=new THREE.Vector3(1,0,0).applyQuaternion(Q4).multiplyScalar(320),m=shM.clone();sc.add(m);shells.push({m,p:V3.clone(),v:d,a,df:true,n:shotN});
+ if(dfShot(q)){/* DF drill: a tank up a slope can need more than 89 mils */const d=new THREE.Vector3(1,0,0).applyQuaternion(Q4).multiplyScalar(320),m=shM.clone();sc.add(m);shells.push({m,p:V3.clone(),v:d,a,df:true,n:shotN});
   LOG.push({n:shotN,clk:clock(),msn:M?(M.cur&&M.cur.L.tgt.id)||'-':'TRG',am:a,fz,ch:'DF',az:b,qe:q,tof:'-',imp:'-',miss:'-',note:'Direct fire'+(lased?' · LRF '+Math.round(lased.r)+' m':'')});
   if(M&&M.cur&&M.cur.L.type!=='DF'){const R=M.cur;if(M.checkFire)mErr('Fired during CHECK FIRING');if(['move','done'].includes(R.phase)||!R.tOrder)mErr('Fired without a fire order');mErr('Fired at QE '+p4(q)+', below the indirect fire minimum');renderSoon();return}
   if(M)mOnFire({df:true});renderSoon();return}
@@ -741,7 +784,7 @@ function reportReady(){aud();if(TUT){TUT.f.ready=true;if(!laid())toast('Reported
  if(L.moc==='MRSI'&&R.mrsi&&!R.mrsi.told){const p=R.mrsi.plan;R.mrsi.told=1;layMrsi(R);
   msg('HAMMER 0','MRSI, '+p.length+' rounds. Fire round 1 when laid: high angle, longest flight. Each later round is flatter with a shorter time of flight, so all '+p.length+' land together. Fire on the cues, over',{cls:'cp',say:'M R S I, '+p.length+' rounds. Fire round one when laid, then fire on the cues',vmf:vmf('K02 · FIRE ORDER UPDATE (illustrative)',{MSN:'FM '+L.tgt.id,MOC:'MRSI',PLAN:p.map((s,i)=>(i+1)+': CH'+s.c+(s.hi?' HA':' LA')+' QE '+p4(s.q)+' TOF '+(s.tof/S.tc).toFixed(1)+' S').join(' / ')})})}
  renderAll()}
-function layMrsi(R){const s=R.mrsi.plan[R.mrsi.idx];if(!s)return;if(DEG.fcs)return;layB=brg(gunG(),R.aim);layQ=s.q;chSel=s.c;layOn=true}
+function layMrsi(R){const s=R.mrsi.plan[R.mrsi.idx];if(!s)return;if(DEG.fcs)return;layB=brg(gunG(),R.aim);layQ=s.q;chSel=s.c;layOn=true;laySrc='data'}
 function mErr(t){if(!M)return;if(!M.errs.includes(t)){M.errs.push(t);msg('HAMMER 0','Safety/procedure: '+t,{cls:'cf',voice:false})}}
 function mOnFire(f){const R=M.cur;if(!R)return;const L=R.L;
  if(M.checkFire)mErr('Fired during CHECK FIRING');
@@ -840,12 +883,12 @@ let ap=null,lastDrag=-9,CAM_LOCK=false,camLock=false; /* BGGB: an orbit (drag or
 const cv=rd.domElement;
 cv.addEventListener('pointerdown',e=>{aud();cv.setPointerCapture(e.pointerId);ap={id:e.pointerId,x:e.clientX,y:e.clientY}});
 cv.addEventListener('pointermove',e=>{if(!ap||e.pointerId!==ap.id)return;const dx=e.clientX-ap.x,dy=e.clientY-ap.y;ap.x=e.clientX;ap.y=e.clientY;lastDrag=T;
- if(sight&&layLive()){if(!layOn){layB=gunBrg();layQ=gunQE()}layOn=true;const k=.35*cam.fov/12,L=sightLead(),g=gunBrg(),q=gunQE();
+ if(sight&&layLive()){if(!layOn){layB=gunBrg();layQ=gunQE()}layOn=true;handLay();const k=.35*cam.fov/12,L=sightLead(),g=gunBrg(),q=gunQE();
   /* the order may lead the gun only ~50 ms of sight slew, so a fast drag turns no faster than held keys and stops on release */
   layB=wm(g+cl(dm_(layB+dx*k-g),-L[0],L[0]));layQ=cl(q+cl(layQ-dy*k-q,-L[1],L[1]),QDN,QMAX)}
  else{camYaw-=dx*.0045;camP=cl(camP+dy*.12,2,60);if(CAM_LOCK)camLock=true}});
 ['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,e=>{if(ap&&e.pointerId===ap.id)ap=null}));
-cv.addEventListener('wheel',e=>{if(sight&&!e.shiftKey)return sightZoom(zi-Math.sign(e.deltaY));if(sight&&layLive()){if(!layOn){layB=gunBrg();layQ=gunQE()}layOn=true;layQ=cl(layQ-Math.sign(e.deltaY)*2,QDN,QMAX)}},{passive:true});
+cv.addEventListener('wheel',e=>{if(sight&&!e.shiftKey)return sightZoom(zi-Math.sign(e.deltaY));if(sight&&layLive()){if(!layOn){layB=gunBrg();layQ=gunQE()}layOn=true;handLay();layQ=cl(layQ-Math.sign(e.deltaY)*2,QDN,QMAX)}},{passive:true});
 const K={};
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;aud();const k=e.key.toLowerCase();K[k]=1;if(k.startsWith('arrow'))e.preventDefault();
  if(e.key===' '){fire();e.preventDefault()}else if(k==='t')stBtn();else if(k==='g')doLay();else if(k==='y')reportReady();else if(k==='v')toggleSight();else if(k==='l')lase();else if(k==='k')lrfToFcs();else if(sight&&(e.key==='+'||e.key==='='))sightZoom(zi+1);else if(sight&&e.key==='-')sightZoom(zi-1);else if(sight&&k==='z')sightZoom(zi+(e.shiftKey?-1:1));
@@ -855,7 +898,7 @@ addEventListener('keyup',e=>K[e.key.toLowerCase()]=0);
 $('f').addEventListener('pointerdown',e=>{e.preventDefault();fire()});
 $('bSt').onclick=()=>stBtn();$('bLay').onclick=()=>doLay();$('bRdy').onclick=()=>reportReady();
 const PD={u:0,d:0,l:0,r:0},pdT={};
-[['pU','u'],['pD','d'],['pL','l'],['pR','r']].forEach(([id,k])=>{const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();aud();PD[k]=1;pdT[k]=0;if(!layOn){layB=gunBrg();layQ=gunQE()}layOn=true});['pointerup','pointercancel','pointerleave'].forEach(t=>b.addEventListener(t,()=>PD[k]=0))});
+[['pU','u'],['pD','d'],['pL','l'],['pR','r']].forEach(([id,k])=>{const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();aud();PD[k]=1;pdT[k]=0;if(!layOn){layB=gunBrg();layQ=gunQE()}layOn=true;handLay()});['pointerup','pointercancel','pointerleave'].forEach(t=>b.addEventListener(t,()=>PD[k]=0))});
 $('pFn').onclick=()=>{fine^=1;$('pFn').classList.toggle('on',!!fine)};
 $('bSight').onclick=()=>toggleSight();$('bLrf').onclick=()=>lase();$('bZoom').onclick=()=>sightZoom((zi+1)%ZM.length);$('bLfc').onclick=()=>lrfToFcs();
 /* sight magnification: opens at x2 (24 degrees); Z / Shift+Z, wheel, +/- or the zoom button step through x4, x8, x16 and x32 (Brenton 2026-11-12) */
@@ -887,7 +930,7 @@ function gpAmmo(d){am=(am+d+AMS.length)%AMS.length;fz=FZ[AMS[am]][0];renderSoon(
 function gpItem(d){const A=itActs();if(!A.length)return;GP.it=((GP.it+d)%A.length+A.length)%A.length}
 /* analog laying: rate grows with the square of deflection up to the keyboard's held rate for that mode; same one-frame lead cap as the keys, so no run-on */
 function gpLay(ax,ay,row,dt){if(!ax&&!ay)return;const LS=LAY_SPD[row],lr=rUp('lay'),db=ax*Math.abs(ax)*Math.min(LS[2],TRV*D*MIL*lr)*dt,dq=-ay*Math.abs(ay)*Math.min(LS[2],ELR*D*MIL*lr)*dt;
- if(!layOn){layB=gunBrg();layQ=gunQE();layOn=true}const lb=Math.max(LS[4],1.5*Math.abs(db)),lq=Math.max(LS[4],1.5*Math.abs(dq));
+ if(!layOn){layB=gunBrg();layQ=gunQE();layOn=true}handLay();const lb=Math.max(LS[4],1.5*Math.abs(db)),lq=Math.max(LS[4],1.5*Math.abs(dq));
  if(db){const g=gunBrg();layB=wm(g+cl(dm_(layB+db-g),-lb,lb))}if(dq){const g=gunQE();layQ=cl(g+cl(layQ+dq-g,-lq,lq),-44,QMAX)}}
 /* menus: the open overlay or observer's report; the D-pad or L stick moves focus to the nearest button that way */
 let gpMx=()=>null; /* a build's own modal (BGGB: the tutorial card) */
@@ -1038,6 +1081,8 @@ const bgC=document.createElement('canvas');bgC.width=bgC.height=320;{const g=bgC
  const h=a/1.9,band=Math.floor(h*14)%2,k=(j*320+i)*4;im.data[k]=58+h*60+band*6;im.data[k+1]=70+h*50+band*6;im.data[k+2]=50+h*30;im.data[k+3]=255}g.putImageData(im,0,0)}
 function sizeMap(){const r=$('p-map').getBoundingClientRect(),dp=Math.min(devicePixelRatio,2);mc.width=Math.max(1,r.width*dp);mc.height=Math.max(1,r.height*dp);mc._dp=dp}
 const w2s=(e,n)=>[(e-mapV.ce)/mapV.s*mc._dp+mc.width/2,mc.height/2-(n-mapV.cn)/mapV.s*mc._dp];
+/* map dot colour of a mission target element (BGGB shades it by health, r15) */
+let elCol=e=>e.dead?'#555':'#ff8a7a';
 const s2w=(x,y)=>({e:mapV.ce+(x*mc._dp-mc.width/2)*mapV.s/mc._dp,n:mapV.cn-(y*mc._dp-mc.height/2)*mapV.s/mc._dp});
 function fitMap(){mapV.init=true;const g=gunG(),t=M&&M.cur&&M.cur.L.tgt.e?M.cur.L.tgt:WORLD.zone?{e:g.e+3000,n:flotAt(g.e,TH.flot)+4000}:{e:20000,n:21000};mapV.ce=(g.e+t.e)/2;mapV.cn=(g.n+t.n)/2;const r=$('p-map').getBoundingClientRect();mapV.s=Math.max(15,Math.max(Math.abs(t.e-g.e)/(r.width*.7),Math.abs(t.n-g.n)/(r.height*.6)))}
 function drawMap(){if(curTab!=='map'||!mc._dp)return;const W=mc.width,Hh=mc.height,dp=mc._dp,x=mx;x.setTransform(1,0,0,1,0,0);x.fillStyle='#1d241b';x.fillRect(0,0,W,Hh);
@@ -1068,7 +1113,7 @@ function drawMap(){if(curTab!=='map'||!mc._dp)return;const W=mc.width,Hh=mc.heig
  /* targets */
  TGT.forEach(t=>{const[a,b]=w2s(t.e,t.n);if(t.r/mapV.s>3){x.strokeStyle='rgba(229,83,75,.6)';x.lineWidth=1*dp;x.beginPath();x.arc(a,b,t.r/mapV.s*dp,0,7);x.stroke()}
   if(t.pts)t.pts.forEach((p,i)=>{const[c,d]=w2s(p.e,p.n);x.fillStyle='#e5534b';x.fillRect(c-3*dp,d-3*dp,6*dp,6*dp);x.fillText('S'+(i+1),c+5*dp,d-4*dp)});
-  if(mapV.s<4)t.els.forEach(e=>{const[c,d]=w2s(e.e,e.n);x.fillStyle=e.dead?'#555':'#ff8a7a';x.fillRect(c-1.5*dp,d-1.5*dp,3*dp,3*dp)});
+  if(mapV.s<4)t.els.forEach(e=>{const[c,d]=w2s(e.e,e.n);x.fillStyle=elCol(e);x.fillRect(c-1.5*dp,d-1.5*dp,3*dp,3*dp)});
   unit(t,'#e5534b',t.id+(t.els.length?' '+Math.round(effPct(t)*100)+'%':''),'dia')});
  SMK.forEach(c=>{const k=1-(T-c.t0)/c.life;if(k<=0)return;const[a,b]=w2s(c.e,c.n);x.fillStyle='rgba(230,230,230,'+(.45*k)+')';x.beginPath();x.arc(a,b,Math.max(3*dp,110/mapV.s*dp),0,7);x.fill()});
  ILL.forEach(c=>{const k=1-(T-c.t0)/c.life;if(k<=0)return;const[a,b]=w2s(c.e,c.n);x.fillStyle='rgba(255,240,150,'+(.3*k)+')';x.beginPath();x.arc(a,b,Math.max(4*dp,500/mapV.s*dp),0,7);x.fill()});
@@ -1727,7 +1772,7 @@ function step(dt,draw){if(RUN())T+=dt;
  if(st!=='TRAVEL'||paused){ix=iy=0}
  const c=Math.cos(psi),s=Math.sin(psi),fw=[c,-s],rt=[s,c],hf=(l,r)=>vGnd(px+fw[0]*l+rt[0]*r,pz+fw[1]*l+rt[1]*r);
  const hF=hf(3,0),hB=hf(-3,0),hL=hf(0,-1.6),hR=hf(0,1.6),sl=(hF-hB)/6;
- const dep=depthAt(px,pz),tq_=trackNear(px,pz),onTrk=tq_.d<GRADE[tq_.t!=null?TRK[tq_.t].gr:"track"].w+.9;let tgtV=(iy>0?iy*18:iy*11)*rUp('spd')*(dep>.2?.45*rUp('ford'):1)*(onTrk?GRADE[TRK[tq_.t].gr].v:Math.min(1,MOB_K.offr*rUp('offr')));tgtV*=1-cl(sl*(tgtV>0?1:-1)*.9,-.3,MOB_K.up); /* uphill: 0.9 x grade, at most 45% slower (was 1.6, 75%) */ v+=(tgtV-v)*Math.min(1,dt*(st==='TRAVEL'?MOB_K.acc:4));
+ const dep=depthAt(px,pz),tq_=trackNear(px,pz),onTrk=tq_.d<GRADE[tq_.t!=null?TRK[tq_.t].gr:"track"].w+.9&&!trkGone(px,pz);let tgtV=(iy>0?iy*18:iy*11)*rUp('spd')*(dep>.2?.45*rUp('ford'):1)*(onTrk?GRADE[TRK[tq_.t].gr].v:Math.min(1,MOB_K.offr*rUp('offr')));tgtV*=1-cl(sl*(tgtV>0?1:-1)*.9,-.3,MOB_K.up); /* uphill: 0.9 x grade, at most 45% slower (was 1.6, 75%) */ v+=(tgtV-v)*Math.min(1,dt*(st==='TRAVEL'?MOB_K.acc:4));
  const w=-ix*(.95-.45*Math.min(1,Math.abs(v)/18));psi+=w*dt; /* slower turning up to stock top speed (18 m/s), then held: Mobility speeds past it must not flip the steering */
  {const nx=cl(px+Math.cos(psi)*v*dt,-HALF+15,HALF-15),nz=cl(pz-Math.sin(psi)*v*dt,-HALF+15,HALF-15),nd=depthAt(nx,nz);if(nd>FORD&&nd>dep&&!fordAny()){v=0;if(T-deepT>4){deepT=T;toast('Too deep: the AS9 can ford 1.5 m of water. Use a track crossing (ford)')}}else{px=nx;pz=nz}}
  if(Math.abs(v)>1.5&&!paused){dustAcc+=dt;if(dustAcc>.11){dustAcc=0;const bx_=px-Math.cos(psi)*4.2,bz_=pz+Math.sin(psi)*4.2,wd=depthAt(bx_,bz_);for(const sd of[-1.5,1.5]){const x=bx_+Math.sin(psi)*sd,z=bz_+Math.cos(psi)*sd;if(wd>.05)puff(x,WL+.2,z,0xe8f0f0,rnd(.5,.9),.25,1,.32,1.2);else puff(x,H(x,z)+.3,z,night?0x2a2620:0xbca582,rnd(1.4,2.4),.35,1.6+Math.abs(v)*.08,onTrk?.2:.13,.45)}}}
@@ -1751,7 +1796,7 @@ function step(dt,draw){if(RUN())T+=dt;
    else v=Math.min(sight&&!(fine||K.shift)?sightCap():LS[2],ax,LS[0]*(1+LS[1]*th));
    const a=(t0===0?LS[3]:0)+(t0+dt>LAY_HOLD?v*dt:0);
    if(k==='r')db+=a;else if(k==='l')db-=a;else if(k==='u')dq+=a;else dq-=a}
-  if(db||dq){if(!layOn){layB=gunBrg();layQ=gunQE();layOn=true}
+  if(db||dq){if(!layOn){layB=gunBrg();layQ=gunQE();layOn=true}handLay();
    /* the order may lead the gun by only LS[4] mils or one frame of slew, so the turret stops almost as soon as the key is released (no run-on) */
    const lb=Math.max(LS[4],1.5*Math.abs(db)),lq=Math.max(LS[4],1.5*Math.abs(dq)); /* about one frame of slew, so the gun keeps pace at any frame rate */
    if(db){const g=gunBrg();layB=wm(g+cl(dm_(layB+db-g),-lb,lb))}if(dq){const g=gunQE();layQ=cl(g+cl(layQ+dq-g,-lq,lq),QDN,QMAX)}}
@@ -3282,7 +3327,7 @@ function gdBuild(){const tn=tg.attributes.normal;for(let i=0;i<tp.count;i++){con
   gdA[i*3]=cl(Math.max(cl(sl*5-.25+(n2-.6),0,.8)*1.1,1-sst(2.5,6,td),1-sst(.1,.6,wd)),0,1);gdA[i*3+1]=cl(sl*9-1.6,0,1);gdA[i*3+2]=cl(.5+(av-gh[i])*.18,0,1)}tg.attributes.aGd.needsUpdate=true}
 gdBuild();
 const _tcGd=terrCol;terrCol=function(){_tcGd();gdBuild()};
-const _crGd=crater;crater=function(x,z,r,dp){_crGd(x,z,r,dp);for(let j=Math.max(0,Math.floor((z+HALF-r)/CELL));j<=Math.min(SEG,Math.ceil((z+HALF+r)/CELL));j++)for(let i=Math.max(0,Math.floor((x+HALF-r)/CELL));i<=Math.min(SEG,Math.ceil((x+HALF+r)/CELL));i++){const k=j*GN+i,f=Math.hypot(-HALF+i*CELL-x,-HALF+j*CELL-z)/r;if(f<1.2)gdA[k*3]=Math.max(gdA[k*3],cl(1.3-f,0,1))}tg.attributes.aGd.needsUpdate=true};
+const _crGd=crater;crater=function(x,z,r,dp){_crGd(x,z,r,dp);for(let j=Math.max(0,Math.floor((z+HALF-r)/CELL));j<=Math.min(SEG,Math.ceil((z+HALF+r)/CELL));j++)for(let i=Math.max(0,Math.floor((x+HALF-r)/CELL));i<=Math.min(SEG,Math.ceil((x+HALF+r)/CELL));i++){const k=j*GN+i,f=Math.hypot(-HALF+i*CELL-x,-HALF+j*CELL-z)/r;if(f<1.2)gdA[k*3]=Math.max(gdA[k*3],cl(1.3-f,0,1))}tUp(tg.attributes.aGd,tBox(x,z,r))}; /* P10-A: only the rows touched */
 /* detail textures, all periodic so they tile: ground (R grass mottling, G pebbles and clods, B broad variation, A height) and stone (R block tone, G cracks, B lichen, A height), each with a normal map from its height (RG slope, B cavity) */
 const GDB=(()=>{const mk=S=>new THREE.WebGLRenderTarget(S,S,{format:THREE.RGBAFormat,type:THREE.UnsignedByteType,wrapS:THREE.RepeatWrapping,wrapT:THREE.RepeatWrapping,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter,generateMipmaps:true,depthBuffer:false,stencilBuffer:false,anisotropy:8});
  const NZ='float hs(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}'+
@@ -3333,13 +3378,13 @@ const GF={n:!MOB&&rd.capabilities.isWebGL2?24000:0,R:48,trail:[],tq:0};
 if(GF.n){
 /* per terrain vertex: height and grass amount (same rules as the ground colours), and the ground colour so the blades match the ground they stand on */
 GF.tex=new THREE.DataTexture(new Float32Array(GN*GN*4),GN,GN,THREE.RGBAFormat,THREE.FloatType);GF.col=new THREE.DataTexture(new Float32Array(GN*GN*4),GN,GN,THREE.RGBAFormat,THREE.FloatType);[GF.tex,GF.col].forEach(t=>t.magFilter=t.minFilter=THREE.NearestFilter);
-GF.cols=()=>{const c=GF.col.image.data,a=tg.attributes.color.array;for(let i=0;i<tp.count;i++){c[i*4]=a[i*3];c[i*4+1]=a[i*3+1];c[i*4+2]=a[i*3+2];c[i*4+3]=1}GF.col.needsUpdate=true};
+GF.cols=b=>{const c=GF.col.image.data,a=tg.attributes.color.array,i0=b?b[2]*GN:0,i1=b?(b[3]+1)*GN:tp.count;for(let i=i0;i<i1;i++){c[i*4]=a[i*3];c[i*4+1]=a[i*3+1];c[i*4+2]=a[i*3+2];c[i*4+3]=1}if(b)tTex(GF.col,b);else GF.col.needsUpdate=true};
 GF.build=()=>{const d=GF.tex.image.data,tn=tg.attributes.normal;for(let i=0;i<tp.count;i++){const x=tp.getX(i),z=tp.getZ(i),h=gh[i],n=vn(x*.03,z*.03),n2=vn(x*.15+9,z*.15),sl=1-tn.getY(i),wd=h-WL,td=trackNear(x,z).d;
   const dirt=cl(sl*5-.25+(n2-.6),0,.8),rock=cl(sl*9-1.6,0,1),patch=sst(.12,.36,vn(x*.07+3.3,z*.07-1.7));
   d[i*4]=h;d[i*4+1]=cl((1-dirt*.8)*(1-rock)*sst(1.5,5,td)*sst(.1,.45,wd)*patch,0,1);d[i*4+2]=gdA[i*3+2];d[i*4+3]=1}GF.tex.needsUpdate=true;GF.cols()};
 GF.build();
 /* craters: no grass in the hole */
-const _crG=crater;crater=function(x,z,r,dp){_crG(x,z,r,dp);const d=GF.tex.image.data;for(let j=Math.max(0,Math.floor((z+HALF-r)/CELL));j<=Math.min(SEG,Math.ceil((z+HALF+r)/CELL));j++)for(let i=Math.max(0,Math.floor((x+HALF-r)/CELL));i<=Math.min(SEG,Math.ceil((x+HALF+r)/CELL));i++){const k=j*GN+i,f=Math.hypot(-HALF+i*CELL-x,-HALF+j*CELL-z)/r;if(f<1.3){d[k*4]=gh[k];d[k*4+1]*=cl(f-.3,0,1)}}GF.tex.needsUpdate=true;GF.cols()};
+const _crG=crater;crater=function(x,z,r,dp){_crG(x,z,r,dp);const d=GF.tex.image.data;for(let j=Math.max(0,Math.floor((z+HALF-r)/CELL));j<=Math.min(SEG,Math.ceil((z+HALF+r)/CELL));j++)for(let i=Math.max(0,Math.floor((x+HALF-r)/CELL));i<=Math.min(SEG,Math.ceil((x+HALF+r)/CELL));i++){const k=j*GN+i,f=Math.hypot(-HALF+i*CELL-x,-HALF+j*CELL-z)/r;if(f<1.3){d[k*4]=gh[k];d[k*4+1]*=cl(f-.3,0,1)}}const b=tBox(x,z,r);tTex(GF.tex,b);GF.cols(b)}; /* P10-A: only the rows touched */
 /* the clump: three crossed cards of blades; base colour darker (shade under the grass). gfCard(seed, blades): the texture and its mean colour */
 const gfCard=(seed,nb)=>withRng(seed,()=>{const c=document.createElement('canvas');c.width=512;c.height=256;const g=c.getContext('2d');g.lineCap='round';
  for(let i=0;i<nb;i++){const x=rnd(14,498),h=rnd(70,250)*(1-Math.abs(x-256)/600),lean=rnd(-.5,.5),k=Math.random(),hu=k<.6?rnd(40,55):rnd(58,80),sa=rnd(8,22),li=rnd(54,74),w=rnd(2,4.5);
@@ -4957,12 +5002,12 @@ pqLite();
    Overlay only: no Math.random draws. BGGB (r16) adds Flat trajectory to dfSe and the run gating. */
 let dfSe=r=>.5*Math.asin(cl(GRV*r/320/320,-1,1))*MIL; /* superelevation for range r (mils) */
 const lrfRun=()=>typeof RUNS!=='undefined'&&RUNS;
-/* the direct fire solution for an LRF aim sent to the FCS (null when none, or past 89 mils where the FCS indirect lay stands) */
+/* the direct fire solution for an LRF aim sent to the FCS (null when none; trainer: also past 89 mils, where the FCS indirect lay stands) */
 function lrfSol(){const L=lased;if(lrfRun()&&!runLive())return null;if(!(st==='ACTION'&&L&&aim&&aim.id==='LRF'))return null;let s=null;
  /* S5c (Brenton 2026-11-19): the LRF gives a fixed point measured at lasing; it does not follow a moving target (no lead) */
  if(!L.p&&L.g){const q=toL(L.g.e,L.g.n);L.p={x:q.x,z:q.z,y:H(q.x,q.z)+1.5}} /* lased without a sight line (scripted): the ground point, at a vehicle's middle */
  if(L.p){veh.updateMatrixWorld(true);mz.getWorldPosition(V3);const r=Math.hypot(L.p.x-V3.x,L.p.z-V3.z);s={b:wm(Math.atan2(L.p.x-px,-(L.p.z-pz))*MIL),q:Math.atan2(L.p.y-V3.y,r)*MIL+dfSe(r),r}} /* from the muzzle */
- return s&&s.q<89?s:null}
+ return s&&(lrfRun()||s.q<89)?s:null} /* P10-A: runs have no 89-mil cap (the round type follows the lay method) */
 /* what the sight marks: the trainer's direct fire drill lays on the lased target with lead (dfSol); otherwise the LRF aim */
 function aimMark(){if(!lrfRun()&&typeof dfOn==='function'&&dfOn()){const t=lased&&lased.t;if(!(st==='ACTION'&&t&&t.alive))return null;const s=dfSol(t);return s&&{s,p:{x:t.x,z:t.z,y:H(t.x,t.z)+1.2}}}
  const s=lrfSol();return s&&{s,p:lased.p}}
@@ -4970,7 +5015,7 @@ function aimMark(){if(!lrfRun()&&typeof dfOn==='function'&&dfOn()){const t=lased
 const _laLA=lase;lase=function(){const s0=sup,q0=layQ,o0=layOn,los=gunQE(),b=gunBrg();veh.updateMatrixWorld(true);const so=new THREE.Vector3();sg_.getWorldPosition(so);_laLA.apply(this,arguments);sup=s0;layQ=q0;layOn=o0;
  if(lased){const p=toL(lased.g.e,lased.g.n);lased.b=b;lased.p={x:p.x,z:p.z,y:so.y+lased.r*Math.sin(los/MIL)}}};
 /* LAY on an LRF aim lays the direct fire solution (the drill's own lay handles a direct fire phase) */
-const _dlLA=doLay;doLay=function(){const s=(typeof dfOn==='function'&&dfOn())?null:lrfSol();if(s){layB=s.b;layQ=cl(s.q,QDN,QMAX);layOn=true;beep(660);renderSoon();return}return _dlLA.apply(this,arguments)};
+const _dlLA=doLay;doLay=function(){const s=(typeof dfOn==='function'&&dfOn())?null:lrfSol();if(s){layB=s.b;layQ=cl(s.q,QDN,QMAX);layOn=true;laySrc='lrf';beep(660);renderSoon();return}return _dlLA.apply(this,arguments)};
 /* the overlay: bracket (lased point, world-anchored), dashed offset line, diamond (solution, relative to the boresight) */
 document.body.insertAdjacentHTML('beforeend','<svg id="lrfO" style="position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:6;display:none;filter:drop-shadow(0 0 1.5px rgba(0,0,0,.85))" aria-hidden="true"><line id="lrfOL" stroke="#e0b54a" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/><path id="lrfOB" fill="none" stroke="#ff6a3d" stroke-width="2.4"/><path id="lrfOD" fill="none" stroke="#e0b54a" stroke-width="1.6"/></svg>');
 const LRFO={d:null,t:null},lrfO=$('lrfO'),lrfV=new THREE.Vector3();
@@ -6436,7 +6481,12 @@ function dmgDirect(t,rng_){const k=pbfK(rng_)*shRoll()/SHD,r=DFS*rUp('dmg'),x=t.
 /* mission target elements */
 const _aHE15=applyHE;applyHE=function(p,fuze){if(!dmgOn())return _aHE15(p,fuze);const k=[];
  const sk=shRoll();for(const t of TGT){if(!t.els.length)continue;const lr=((LR[t.kind]||LR.soft)[fuze]||20)*rUp('dmg');if(dst(p,t)>t.r+lr)continue;
-  for(const e of t.els){if(e.dead)continue;const dd=dmgFall(dst(p,e),lr)*sk;if(dd<=0)continue;if(e.hp==null)e.hp=EHP.el*hpMul();e.hp-=dd;if(e.hp<=0){e.dead=true;k.push(e)}}}return k};
+  for(const e of t.els){if(e.dead)continue;const dd=dmgFall(dst(p,e),lr)*sk;if(dd<=0)continue;if(e.hp==null)e.hp=e.h0=EHP.el*hpMul();e.hp-=dd;if(e.hp<=0){e.dead=true;k.push(e)}}}return k};
+/* P10-A (Brenton 2026-11-29): partial damage counts. An element's share = its damage / its health (dead = 1), effect = the mean,
+   so a half-damaged element counts 0.5. Map dots: red untouched, orange damaged, grey dead */
+const elDmg=e=>e.dead?1:e.hp==null?0:cl(1-e.hp/(e.h0||EHP.el*hpMul()),0,1);
+const _efP10=effPct;effPct=t=>!dmgOn()?_efP10(t):t.els.length?t.els.reduce((a,e)=>a+elDmg(e),0)/t.els.length:0;
+const _ecP10=elCol;elCol=e=>!dmgOn()||e.dead?_ecP10(e):elDmg(e)>0?'#ffa13a':_ecP10(e);
 /* hit flash + health bar: sprites in the scene, sized to stay a few pixels on screen */
 const DBM=noRng(()=>({bg:new THREE.SpriteMaterial({color:0x101010,transparent:true,opacity:.75,depthTest:false}),fg:new THREE.SpriteMaterial({color:0xe0432f,depthTest:false}),fl:new THREE.SpriteMaterial({color:0xffffff,transparent:true,opacity:0,depthTest:false,blending:THREE.AdditiveBlending})}));
 const DBARS=[];
@@ -6491,6 +6541,17 @@ const _lfS5c=lrfToFcs;lrfToFcs=function(){const run=RUNS&&runLive(),a0=aim,t=las
  if(run&&aim&&aim.id==='LRF'&&a0!==aim&&a0&&a0.id!=='LRF')aimKeep=a0};
 const _tsS5c=toggleSight;toggleSight=function(){_tsS5c.apply(this,arguments);if(!sight&&aimKeep&&aim&&aim.id==='LRF'){aim=aimKeep;aimKeep=null;renderSoon()}};
 const _rmsAk=runModeStart;runModeStart=function(e){aimKeep=null;return _rmsAk.apply(this,arguments)};
+/* P10-A (Brenton 2026-11-29): the round type follows the lay method, at any QE. LRF lay or hand aim in the sight = direct round;
+   FCS/map LAY, Lay to data and manual-lay data = indirect. Not laid since going into action = the QE rule (below 89 mils direct) */
+const _dfsP10=dfShot;dfShot=q=>RUNS&&runLive()?(layOn&&laySrc?laySrc!=='data':q<89):_dfsP10(q);
+const _stP10=step;step=function(){if(!layOn)laySrc=null;return _stP10.apply(this,arguments)};
+/* P10-A (Brenton 2026-11-29, variant A): a small symbol inside the FIRE button, above the label, shows the round the next shot
+   will be: straight arrow = direct, arc = indirect. Runs only, in action */
+$('f').insertAdjacentHTML('afterbegin','<span id="rtB" aria-hidden="true" style="display:none;justify-content:center;margin:-6px 0 1px"><svg viewBox="0 0 22 22" width="18" height="18"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path id="rtD" d="M5 12h12M13 8l4 4-4 4"/><path id="rtI" d="M4 17C7 6 15 6 18 15M18 15l-3.8-.6M18 15l1-3.7"/></g></svg></span>');
+const RTB={t:0,k:''};
+function rtBadge(){const e=$('rtB'),k=RUNS&&runLive()&&st==='ACTION'?(dfShot(gunQE())?'d':'i'):'';if(k===RTB.k)return;RTB.k=k;
+ e.style.display=k?'flex':'none';if(k){$('rtD').style.display=k==='d'?'':'none';$('rtI').style.display=k==='i'?'':'none'}}
+const _stRT=step;step=function(dt,draw){_stRT.apply(this,arguments);if(draw&&(RTB.t-=dt)<=0){RTB.t=.2;rtBadge()}};
 /* ---------- P3g.3b ambush: unmarked barricades and traps on the route (3-map runs) ----------
    Barricades: a line of solid blocks across the route at 45% (and 70% from map 2), so the route arrows lead into them and the crew must go round off-road.
    Traps: hidden mines a little off the route centre, 2 + map index of them; driving within 4 m sets one off: 15 damage and a track fault.
@@ -7825,7 +7886,7 @@ const _ruiLB=runUI;runUI=function(mode,tab){_ruiLB(mode,tab);if(mode!=='home')re
    Left: wordmark, callsign, large buttons (Continue only with a saved run; New Run asks first when a run is saved). Right: the latest version's
    notes (major updates only), Feedback / bug, the version. Seeded runs for development: open the page with #seed=<code>. ================= */
 /* What's new: the last major changes only; the heading always shows the current build version (Brenton 2026-11-14) */
-const NOTES={get v(){return BUILD.v},items:['Upgrades grow your AS9, and items show on it','Threat levels: win a run to unlock harder runs','Music that builds with Heat, and sound by distance']};
+const NOTES={get v(){return BUILD.v},items:['LRF lay or sight aim fires direct; FCS lay fires indirect','Craters break roads; the Megatank leaves ruts','Upgrades grow your AS9, and items show on it','Threat levels: win a run to unlock harder runs','Music that builds with Heat, and sound by distance']};
 document.head.insertAdjacentHTML('beforeend','<style>'+
  '.fcS.home{flex-direction:row;gap:36px;align-items:stretch;flex-wrap:wrap}.fcS .hl{flex:1 1 320px;display:flex;flex-direction:column;justify-content:center;gap:10px;min-width:0}'+
  '.fcS .hl .wm{font:800 clamp(56px,9vw,110px)/.85 var(--fd);letter-spacing:.04em;color:var(--fg)}.fcS .hl .sub{font:600 16px var(--fd);letter-spacing:.24em;text-transform:uppercase;color:var(--mu)}'+
@@ -8419,8 +8480,15 @@ const _stBn=step;step=function(dt,draw){
  if(b.f>=b.w+BEN.N){b.g[2]();const m=a=>{if(!a.length)return null;const s=a.slice().sort((p,q)=>p-q);return+s[Math.floor(s.length/2)].toFixed(2)},p95=a=>{const s=a.slice().sort((p,q)=>p-q);return+s[Math.floor(s.length*.95)].toFixed(2)};
   const av=a=>Math.round(a.reduce((p,q)=>p+q,0)/a.length),md=m(b.ms);
   BEN.res.push({bio:b.c.bio,tier:b.c.tier,view:b.c.view,off:b.c.grp,ms:md,p95:p95(b.ms),max:+Math.max(...b.ms).toFixed(2),spk:b.ms.filter(v=>v>2*md).length,gpu:m(b.gpu),tris:av(b.tris),calls:av(b.calls),shr:b.shr});BEN.cur=null;sight=0;BEN.k++;setTimeout(benCase,0)}};
-function benDone(){BEN.on=false;DEV.seed=0;S.gfx=BEN.s0;S.shd=BEN.d0;gfxApply();PFM.auto=!navigator.webdriver||!!window.__pfTest;
- BEN.out={v:typeof VER!=='undefined'?VER:'',gpu:BEN.gpu,timer:!!BEN.ext,w:innerWidth,h:innerHeight,dpr:devicePixelRatio,secs:Math.round((performance.now()-BEN.t0)/1000),res:BEN.res};benUI(true)}
+/* P10-A: terrain edit cost (Brenton: Megatank ruts < 0.5 ms per update). upd = CPU ms of one Megatank trail update (ruts + scorch),
+   shell = one HE crater; up = extra ms of the next drawn frame (patch uploads), median of 15 vs 15 plain frames */
+function benTer(){const gl=rd.getContext(),px_=new Uint8Array(4),med=a=>{a.sort((x,y)=>x-y);return a[a.length>>1]},t={},z0=pz-300;let n=0;
+ const fr=f=>{const a=[];for(let i=0;i<15;i++){if(f)f();const s=performance.now();rd.render(sc,cam);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px_);a.push(performance.now()-s)}return med(a)};
+ const upd=()=>{const x=px-200+(n%100)*4,z=z0-Math.floor(n/100)*40;n++;mtRut(t,x,z,1,0);crater(x,z,8,0);crater(x,z,4.5,0)};
+ noRng(()=>{fr();let a=performance.now();for(let i=0;i<30;i++)upd();const cpu=(performance.now()-a)/30;a=performance.now();for(let i=0;i<10;i++)crater(px-200+i*40,z0+80,8,2);const sh=(performance.now()-a)/10;
+  const f0=fr(),f1=fr(upd);BEN.ter={upd:+cpu.toFixed(3),shell:+sh.toFixed(3),up:+Math.max(0,f1-f0).toFixed(2)}})}
+function benDone(){try{benTer()}catch(e){BEN.ter={err:String(e)}}BEN.on=false;DEV.seed=0;S.gfx=BEN.s0;S.shd=BEN.d0;gfxApply();PFM.auto=!navigator.webdriver||!!window.__pfTest;
+ BEN.out={v:typeof VER!=='undefined'?VER:'',gpu:BEN.gpu,timer:!!BEN.ext,w:innerWidth,h:innerHeight,dpr:devicePixelRatio,secs:Math.round((performance.now()-BEN.t0)/1000),ter:BEN.ter,res:BEN.res};benUI(true)}
 /* ---------- panel ---------- */
 function benUI(done){if(!BEN.el){const el=document.createElement('aside');el.id='benP';el.innerHTML='<style>#benP{position:fixed;z-index:10001;right:12px;top:12px;max-height:calc(100vh - 24px);overflow:auto;width:560px;max-width:calc(100vw - 24px);background:#141b1f;color:#e8e4d8;border:1px solid #2c3940;border-radius:12px;padding:10px 12px;font:12px/1.35 system-ui,sans-serif}'+
   '#benP button{border-radius:8px;border:1px solid #6a8a3a;background:#3a4d2a;color:#e8e4d8;font:600 13px system-ui;padding:6px 12px;cursor:pointer;margin-right:6px}#benP table{border-collapse:collapse;width:100%;margin-top:8px;font-variant-numeric:tabular-nums}#benP td,#benP th{padding:2px 5px;border-bottom:1px solid #22303a;text-align:right}#benP td:first-child,#benP th:first-child{text-align:left}#benP .d{color:#e0b54a}</style><div id="benB"></div>';document.body.appendChild(el);BEN.el=el;
@@ -8431,7 +8499,7 @@ function benUI(done){if(!BEN.el){const el=document.createElement('aside');el.id=
  if(!done){B.innerHTML='<b>Bench running</b> '+BEN.k+' / '+n+' · '+esc(BEN.cur?BEN.cur.c.bio+' '+BEN.cur.c.tier+' '+BEN.cur.c.view+' (off: '+BEN.cur.c.grp+')':'');return}
  const base={};BEN.res.forEach(r=>{if(r.off==='all')base[r.bio+r.tier+r.view]=r});
  const row=r=>{const b=base[r.bio+r.tier+r.view],d=r.off!=='all'&&b?(b.ms-r.ms).toFixed(1):'';return'<tr><td>'+r.bio+' '+r.tier+' '+r.view+'</td><td>'+r.off+'</td><td>'+r.ms+'</td><td>'+r.p95+'</td><td>'+r.max+'</td><td>'+r.spk+'</td><td>'+(r.gpu==null?'–':r.gpu)+'</td><td class="d">'+d+'</td><td>'+(r.tris/1e6).toFixed(2)+'M</td><td>'+r.calls+'</td><td>'+r.shr+'</td></tr>'};
- B.innerHTML='<b>Bench done</b> · '+esc(BEN.gpu)+' · '+BEN.out.secs+' s · GPU timer '+(BEN.out.timer?'yes':'no')+'<p><button id="bnCp">Copy results</button><button id="bnDl">Download</button></p>'+
+ B.innerHTML='<b>Bench done</b> · '+esc(BEN.gpu)+' · '+BEN.out.secs+' s · GPU timer '+(BEN.out.timer?'yes':'no')+'<br>Terrain edit: Megatank update '+esc(JSON.stringify(BEN.out.ter||{}))+' (ms)<p><button id="bnCp">Copy results</button><button id="bnDl">Download</button></p>'+
   '<table><tr><th>case</th><th>off</th><th>ms</th><th>p95</th><th>max</th><th>spk</th><th>gpu</th><th>saved</th><th>tris</th><th>calls</th><th>shr</th></tr>'+BEN.res.map(row).join('')+'</table>'}
 function benOpen(){if(!BEN.ok||location.hash!=='#bench'||BEN.el)return;benUI()}
 addEventListener('hashchange',benOpen);setTimeout(benOpen,0);
@@ -9348,7 +9416,7 @@ function bsRib(P,prof,mat,closed){const pos=[],idx=[],n=P.length,cols=prof.lengt
  for(let i=0;i<n;i++){const a=P[closed?(i-1+n)%n:Math.max(0,i-1)],b=P[closed?(i+1)%n:Math.min(n-1,i+1)],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)||1,nx=-dz/l,nz=dx/l;
   for(const p of prof){const x=P[i][0]+nx*p.o,z=P[i][1]+nz*p.o;pos.push(x,p.y(x,z,i),z)}}
  const m=closed?n:n-1;for(let i=0;i<m;i++){const i2=(i+1)%n;for(let c=0;c<cols-1;c++){const q=i*cols+c,w=i2*cols+c;idx.push(q,w,q+1,q+1,w,w+1)}}
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();const o=new THREE.Mesh(g,mat);o.material.side=THREE.DoubleSide;return o}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();const o=new THREE.Mesh(g,mat);o.material.side=THREE.DoubleSide;if(mat===BSM.road)ribAdd(o,0);return o} /* P10-A: boss roads break under craters too */
 const gY=(x,z)=>Math.max(H(x,z),WL+.05);
 const BSM=noRng(()=>({berm:M_(0x7d6a4a,1,0),ditch:M_(0x4a3d2a,1,0),wire:M_(0x8a8a82,.5,.6),boom:M_(0xc8402c,.7,.1),road:M_(0x8a7656,1,0),bed:M_(0x948d80,1,0),rail:M_(0xb4b4ae,.3,.9),slp:M_(0x8a857c,.9,0)}));
 function bsecBuild(W){if(BSEC.g){sc.remove(BSEC.g);BSEC.g=null}BSEC.gates=[];BSEC.open=0;BSEC.on=!!W;if(!W)return;const L=BSEC.line;
@@ -9582,10 +9650,23 @@ function mtTick(t,dt){const h0=t.g.rotation.y,want=Math.atan2(-(pz-t.z),px-t.x),
  const tur=t.g.getObjectByName('tur');if(tur)tur.rotation.y=Math.atan2(Math.sin(want-h),Math.cos(want-h));
  t.g.children.forEach(m=>{if(m.name==='vent')m.material.color.setHSL(.06,1,.45+.1*Math.sin(T*6))});
  mtCrush(t,fx,fz);mtRam(t,fx,fz);
- if(!t.sc||Math.hypot(t.x-t.sc[0],t.z-t.sc[1])>=MTK.scorch){t.sc=[t.x,t.z];const bx=t.x-fx*MTK.len*.45,bz=t.z-fz*MTK.len*.45;crater(bx,bz,8,0);crater(bx,bz,4.5,0); /* scorched strip behind it, darkest down the middle */
+ if(!t.sc||Math.hypot(t.x-t.sc[0],t.z-t.sc[1])>=MTK.scorch){t.sc=[t.x,t.z];const bx=t.x-fx*MTK.len*.45,bz=t.z-fz*MTK.len*.45;mtRut(t,bx,bz,fx,fz);crater(bx,bz,8,0);crater(bx,bz,4.5,0); /* scorched strip behind it, darkest down the middle */
   t.fd=(t.fd||0)+MTK.scorch;if(t.fd>=MTK.fire){t.fd=0;mtBurn(bx+fz*3*(T%2<1?1:-1),bz-fx*3*(T%2<1?1:-1),10)}} /* small fires left burning along the trail */
  if(T>=(t.fxT||0)){t.fxT=T+.15;const W=(lx,ly,lz)=>t.g.localToWorld(MTM.V.set(lx,ly,lz));
   for(const s of[-1,1]){const e=W(-9.2,8.8,s*3.6);puff(e.x,e.y,e.z,0x1c1a18,2.5,1.2,6,.75,2.2);const d=W(-11.5,.8,s*4);puff(d.x,d.y,d.z,0xb09a78,2,2.5,9,.5,.8)}}} /* exhaust smoke, track dust */
+/* P10-A (Brenton 2026-11-29): track ruts. Each track line sinks the ground 0.4 m per pass (soft trough, 4.2 m radius on the 5 m
+   terrain grid), repeat passes add up to 0.8 m. A vertex touched again within RUT.gap s is the same pass. None in water or fords,
+   on the berm line or the rail bed. Roads and tracks break where the rut is deeper than RIBD (02-scene ribCut).
+   PERF: one patch update per 4 m (tBox of the scorch crater): local normals + row uploads, never the whole terrain */
+const RUT={d:.4,cap:.8,r:4.2,off:3.8,gap:3};
+const rutOff=(x,z)=>depthAt(x,z)>-.3||(BSEC.on&&Math.abs(z-BSEC.line)<14)||(BSEC.rail&&rlNear(x,z));
+function mtRut(t,bx,bz,fx,fz){if(!t.rut)t.rut={A:new Float32Array(GN*GN),P:new Float32Array(GN*GN),T:new Float32Array(GN*GN).fill(-1e9)};const U=t.rut,R=RUT.r;let ch=0;
+ for(const s of[-1,1]){const x=bx-fz*RUT.off*s,z=bz+fx*RUT.off*s,b=tBox(x,z,R);let cut=0;
+  for(let j=b[2];j<=b[3];j++)for(let i=b[0];i<=b[1];i++){const vx=-HALF+i*CELL,vz=-HALF+j*CELL,d=Math.hypot(vx-x,vz-z);if(d>=R)continue;const k=j*GN+i;
+   if(T-U.T[k]>RUT.gap){U.A[k]+=U.P[k];U.P[k]=0}U.T[k]=T;const c=RUT.d*(1-(d/R)**2);if(c<=U.P[k]||rutOff(vx,vz))continue;
+   const o=Math.min(RUT.cap,U.A[k]+U.P[k]);U.P[k]=c;const dl=Math.min(RUT.cap,U.A[k]+c)-o;if(dl<=0)continue;gh[k]-=dl;tp.setY(k,gh[k]);ch=1;if(U.A[k]+c>RIBD)cut=1}
+  if(cut)ribCut(x,z,R*Math.sqrt(1-RIBD/RUT.d))}
+ if(ch){const b=tBox(bx,bz,8);tNorm(b);tUp(tp,b,1)}}
 const mtIn=(t,x,z,pl,pw)=>{const[a,b]=mtLoc(t,x,z);return Math.abs(a)<MTK.len/2+pl&&Math.abs(b)<MTK.wid/2+pw};
 function mtCrush(t,fx,fz){for(let i=obs.length-1;i>=0;i--){const o=obs[i];if(Math.abs(o.x-t.x)>16||Math.abs(o.z-t.z)>16||!mtIn(t,o.x,o.z,1,.5))continue;
   if(o.k==='t')fell(o,fx,fz);else if((o.k==='b'||o.k==='m')&&o.g){crushB(o,fx,fz);mtBurn(o.x,o.z)}}

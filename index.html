@@ -251,7 +251,7 @@ table.camp{width:100%;border-collapse:collapse;margin:8px 0 14px;font:400 13px v
 </script>
 <script>
 const MISSIONS=[{"id":"REG","name":"Registration","tag":"Adjust · precision","time":"06:40","start":"HIDE","brief":"Register the gun on RP1 (Knob Hill trig). KILO 31 adjusts until a burst lands within 25 m. A successful registration reduces error on every later mission.","legs":[{"type":"REG","fp":"A","obs":"K31","tgt":{"id":"RP1","e":15000,"n":18500,"r":5,"kind":"point","els":1,"desc":"Registration point, Knob Hill trig"},"ammo":"HE","fuze":"PD","adjust":true,"prec":true,"ffe":0,"moc":"WR"}],"sit":"The battery has just occupied the Moss Vale gun area. The meteorological data is two hours old and no gun has fired from here yet.","why":"Register the gun on RP1, the Knob Hill trig, so the battery knows its real error before the battle group needs fire.","win":"RP1 is recorded. Corrections from the registration now apply to every mission you fire today, so later rounds land closer first time.","lose":"Registration was not achieved. Later missions will need longer adjustment, costing time and ammunition."},{"id":"ADJ","name":"Adjust Fire","tag":"Adjust · neutralise","time":"09:15","start":"HIDE","brief":"Enemy infantry platoon in the open. KILO 31 adjusts with HE PD, then fire for effect with 4 rounds VT. Effect required: neutralisation (10%).","legs":[{"type":"ADJ","fp":"A","obs":"K31","tgt":{"id":"AB1002","e":19600,"n":21900,"r":90,"kind":"soft","els":30,"desc":"Infantry platoon in the open"},"ammo":"HE","fuze":"PD","ffeFuze":"VT","adjust":true,"ffe":4,"moc":"WR","req":{"eff":0.1}}],"sit":"A Coy is advancing north of Moss Vale Station. An enemy infantry platoon is moving into the open ground on A Coy's left flank.","why":"Neutralise the platoon (about 10% casualties) so it cannot interfere with A Coy's advance for the next hour.","win":"The platoon has gone to ground and is pulling back. A Coy continues its advance.","lose":"The platoon is still effective and is engaging A Coy's lead section.","events":[{"at":"adj2","type":"move","de":160,"dn":-110}]},{"id":"NEUT","name":"Battery Neutralisation","tag":"FFE · battery · AMC","time":"11:30","start":"HIDE","brief":"Enemy mortar section. Battery fire for effect, 6 rounds per gun, at my command. Guns 2 and 3 fire with you. No adjustment, so register first for best results.","legs":[{"type":"NEUT","fp":"C","obs":"K32","guns":3,"tgt":{"id":"AB1003","e":21400,"n":20200,"r":70,"kind":"light","els":12,"desc":"Mortar section, 4 tubes, dug in"},"ammo":"HE","fuze":"PD","adjust":false,"ffe":6,"moc":"AMC","req":{"eff":0.1}}],"sit":"An enemy mortar section, dug in on the reverse slope, has been shelling C Coy for ten minutes. KILO 32 has it under observation.","why":"Battery fire for effect to neutralise the mortars so C Coy can reorganise. The guns fire at my command so all rounds arrive together.","win":"The mortars have stopped firing. C Coy reports no incoming.","lose":"Mortar fire continues on C Coy.","events":[{"at":"ffe1","type":"gunDown"}]},{"id":"DEST","name":"Destruction","tag":"Adjust · destroy · CB threat","time":"17:48","start":"HIDE","brief":"Enemy C2 node. KILO 32 adjusts precisely, to within 25 m, then you fire for effect with 12 rounds. Effect required: destruction (30%). Enemy counter-battery radar is active: its timer starts with your first round for effect, so displace before it answers.","cb":240,"legs":[{"type":"DEST","fp":"A","obs":"K32","tgt":{"id":"AB1004","e":24600,"n":19800,"r":50,"kind":"light","els":8,"desc":"C2 node, 3 vehicles and antenna farm"},"ammo":"HE","fuze":"PD","adjust":true,"prec":true,"ffe":12,"moc":"WR","req":{"eff":0.3}}],"sit":"Signals intercepts and drone imagery have located an enemy battalion command post. An enemy weapon-locating radar covers the area.","why":"Destroy the command post (about 30% damage) to break enemy command before tonight's attack. Expect counter-battery fire once you fire for effect.","win":"The command post is burning and its radio traffic has stopped.","lose":"The command post is still transmitting. The enemy attack will be coordinated.","events":[{"at":"ffe1","type":"jam"}]},{"id":"SUPP","name":"Immediate Suppression","tag":"Danger close · time standard","time":"14:10","start":"B","brief":"Troops in contact. B Company is 430 m from the enemy, so this is DANGER CLOSE. First round must land within 120 s of the order. No adjustment. Keep every round clear of friendlies.","legs":[{"type":"SUPP","fp":"B","obs":"K31","tgt":{"id":"AB1005","e":18300,"n":17900,"r":50,"kind":"soft","els":10,"desc":"Enemy section in contact"},"ammo":"HE","fuze":"VT","adjust":false,"ffe":4,"moc":"WR","danger":true,"timeStd":120}],"friendly":[{"e":18050,"n":17550,"desc":"B Coy 5 Pl"}],"sit":"B Coy's 5 Platoon is in contact with an enemy section only 430 m away and is pinned down in the open.","why":"Suppress the enemy immediately so 5 Platoon can break contact. This is danger close: every round must stay clear of the platoon.","win":"Enemy fire has slackened under the suppression and 5 Platoon has broken contact.","lose":"5 Platoon is still pinned down under fire."},{"id":"SMK","name":"Smoke Screen","tag":"Smoke · sustain","time":"10:20","start":"HIDE","brief":"Screen the Corrigan ford crossing from enemy observation. Keep all three screen points covered for 150 s. Cycle aim points in the FCS. Each cloud lasts about 100 s.","load":{"HE":18,"SMK":24,"ILL":6},"legs":[{"type":"SMK","fp":"A","obs":"K31","tgt":{"id":"AB1006","e":17300,"n":20250,"r":250,"kind":"screen","els":0,"desc":"Screen line, 3 points, 300 m apart","pts":[{"e":17000,"n":20100},{"e":17300,"n":20250},{"e":17600,"n":20400}]},"ammo":"SMK","fuze":"TIME","adjust":false,"ffe":12,"moc":"WR","req":{"cov":0.7,"dur":150}}],"sit":"B Coy must cross the creek at Corrigan ford in daylight. Enemy observers on the high ground north of the ford can see the crossing.","why":"Screen the crossing for 150 s to blind the observers while the company crosses.","win":"The company crossed behind the screen without casualties.","lose":"Gaps in the screen let the enemy see the crossing, and the company took fire."},{"id":"ILL","name":"Illumination","tag":"Night · continuous illum","time":"21:00","night":true,"start":"HIDE","brief":"Night. Provide continuous illumination over a suspected enemy patrol for 150 s. Each flare burns about 50 s, so time the next round before the last one dies.","legs":[{"type":"ILL","fp":"C","obs":"K31","tgt":{"id":"AB1007","e":19000,"n":20800,"r":200,"kind":"area","els":0,"desc":"Suspected enemy patrol, re-entrant"},"ammo":"ILL","fuze":"TIME","adjust":false,"ffe":6,"moc":"WR","req":{"cov":0.8,"dur":150}}],"sit":"Night. Listening posts report movement in a re-entrant between A and B Coy, possibly an enemy patrol probing the gap.","why":"Light the area continuously for 150 s so KILO 31 can identify the patrol and bring fire onto it.","win":"The patrol was caught under the flares and withdrew.","lose":"The light lapsed and the patrol slipped away in the dark."},{"id":"MRSI","name":"MRSI","tag":"Multiple rounds simultaneous impact","time":"07:05","start":"HIDE","brief":"Enemy SP gun section. Fire a 3-round MRSI: round 1 goes high with the longest time of flight. The FCS then lays each following round on a flatter trajectory with a shorter time of flight, so all three land together. Fire each round on its cue. Spread must be 3 s or less and the target neutralised (10%).","cb":150,"legs":[{"type":"MRSI","fp":"A","obs":"K31","tgt":{"id":"AB1008","e":14500,"n":18000,"r":60,"kind":"light","els":6,"desc":"Enemy SP gun section, 2 guns"},"ammo":"HE","fuze":"PD","adjust":false,"ffe":3,"moc":"MRSI","req":{"lay":2,"spread":3}}],"sit":"An enemy self-propelled gun section is firing on the battle group's echelon area.","why":"One gun, three rounds, one moment of impact: the crews get no warning to take cover. Neutralise the section.","win":"Surprise was complete. All three rounds arrived together and the section has stopped firing.","lose":"The rounds arrived spread out, so the crews took cover after the first one."},{"id":"TOT","name":"Battery Time on Target","tag":"TOT · battery","time":"05:25","start":"HIDE","brief":"H-Hour fire plan. The battery fires so every round lands at the TOT. The FCS shows your fire time from the time of flight. First impact must be within 3 s of the TOT.","legs":[{"type":"TOT","fp":"C","obs":"K32","guns":3,"tgt":{"id":"AB1009","e":22200,"n":24600,"r":120,"kind":"soft","els":40,"desc":"Enemy company assembly area"},"ammo":"HE","fuze":"VT","adjust":false,"ffe":3,"moc":"TOT","tot":200,"req":{"eff":0.1,"tot":3}}],"sit":"H-Hour for the battle group attack on Tarrin. An enemy company is still in its assembly area on the approach.","why":"All three guns land together at the time on target to neutralise the company the moment the attack starts.","win":"The assembly area was hit as one, and the attack went in against light resistance.","lose":"The fire was not concentrated in time, and the enemy company was alerted.","events":[{"at":"tot","type":"totShift","dt":60}]},{"id":"SCOOT","name":"Shoot and Scoot","tag":"2 targets · 2 FPs · CB","time":"18:12","start":"HIDE","brief":"Raid. Engage AB1010 from FP A, then march order and displace to FP B before counter-battery fire arrives. Engage AB1011 from FP B and displace again.","cb":75,"legs":[{"type":"SCOOT","fp":"A","obs":"K31","tgt":{"id":"AB1010","e":20100,"n":19100,"r":60,"kind":"light","els":8,"desc":"Logistics vehicles halted"},"ammo":"HE","fuze":"PD","adjust":false,"ffe":4,"moc":"WR","req":{"lay":2}},{"type":"SCOOT","fp":"B","obs":"K32","tgt":{"id":"AB1011","e":23300,"n":21400,"r":60,"kind":"light","els":8,"desc":"Air defence radar and launcher"},"ammo":"HE","fuze":"PD","adjust":false,"ffe":4,"moc":"WR","req":{"lay":2}}],"sit":"Raid. Enemy logistics vehicles have halted on the main road and an air defence radar has set up behind them. Enemy counter-battery fire answers in about 75 s.","why":"Hit each target, then move before the counter-battery fire lands. Keeping the gun alive matters as much as the effect.","win":"Both targets were hit and the gun survived to fire again.","lose":"The raid did not achieve its effect, or the gun was caught by counter-battery fire."},{"id":"DEG","name":"Degraded Operations","tag":"FCS fault · voice · check fire","time":"12:50","start":"HIDE","brief":"Your FCS has failed and the data link is down. The CP sends gun data by voice: enter AZ, QE and charge by hand. Expect a CHECK FIRING when aircraft transit the ACA.","deg":{"fcs":true,"comms":true},"events":[{"at":"ffe1","type":"checkfire","dur":25}],"legs":[{"type":"DEG","fp":"C","obs":"K31","tgt":{"id":"AB1012","e":20500,"n":21200,"r":80,"kind":"soft","els":20,"desc":"Enemy platoon digging in"},"ammo":"HE","fuze":"PD","adjust":true,"ffe":4,"moc":"AMC","req":{"eff":0.1}}],"sit":"Electronic attack has knocked out your FCS and data link. An enemy platoon is digging in above C Coy's route forward.","why":"Neutralise the platoon using voice orders and manual laying. Aircraft use ACA SABRE, so expect a check firing.","win":"The platoon has abandoned its position and C Coy's route is clear.","lose":"The platoon is still dug in above C Coy's route."},{"id":"DF","name":"Direct Fire","tag":"Sight · LRF · close defence","time":"16:30","start":"HIDE","brief":"Enemy armour is closing on the gun area from the north. Occupy FP D and go into action. Red brackets and the compass show each tank. Drill: open the Sight (V), turn toward a tank, press LRF (L) to lase it, press LAY (G) so the FCS lays the gun with superelevation and lead, then FIRE (Space). Hit 4 targets within 240 s.","legs":[{"type":"DF","fp":"D","tgt":{"id":"DF","e":0,"n":0,"r":0,"kind":"df","els":6,"desc":"6 armour targets, 250 to 550 m"},"ammo":"HE","fuze":"PD","adjust":false,"ffe":0,"moc":"WR","timeStd":240,"req":{"hits":4}}],"sit":"Enemy armour has broken through the screen and is closing on the gun area from the north.","why":"Defend the gun area: the AS9 engages over open sights to break up the attack.","win":"The armour attack was broken up short of the gun area.","lose":"The armour reached the gun area."}];
-const BUILD={"v":"9.57.0","c":"8debd21"};
+const BUILD={"v":"9.58.0","c":"d4518b5"};
 /* ================= util ================= */
 const $=i=>document.getElementById(i),cl=(v,a,b)=>Math.max(a,Math.min(b,v)),D=Math.PI/180,wr=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const MIL=3200/Math.PI,wm=m=>((m%6400)+6400)%6400,dm_=m=>{m=wm(m);return m>3200?m-6400:m};
@@ -7155,6 +7155,7 @@ function bossStart(e){const R=RUNS,k=bossKind(R);bossEnd();Object.assign(BS,{on:
  if(k==='rg'){const P=railRoute();const t=bossPart('rail',P[0][0],P[0][1]);BS.st={P,at:0,dir:1,mode:'wait',t:T+BOSS.cine,n:0};railRoad(P)}
  if(k==='gd'){let i=0;for(const[x,z]of bossPts(BOSS.gd.guns,1500,2000)){const t=bossPart('egun',x,z);t.hid=1;t.gs='hide';t.next=T+BOSS.cine+8+i*6+RT.rr()*6;t.cyc=i++;t.mk=null}}
  if(k==='mt')mtStart(); /* S14 (r82) */
+ if(k==='ds')dsStart(); /* P10-B (r102) */
  const f=BS.parts[0];BS.cine={t0:T,x:f.x,z:f.z,a0:Math.atan2(pz-f.z,px-f.x)};bossCineShow(BOSS[k].n);
  msg('HAMMER 0','BIG PRAWN, '+BOSS[k].n+'. Destroy it within the time limit, then move to the rally point, over',{cls:'cf',voice:false})}
 function bossEnd(){BS.on=0;railRoad(null);BS.slow=0;BS.parts.forEach(t=>{if(t.alive&&t.g)sc.remove(t.g);t.alive=false});BS.parts=[];BS.rings.forEach(m=>sc.remove(m));BS.rings=[];bossHud(0);bossCineEnd()}
@@ -7886,7 +7887,7 @@ const _ruiLB=runUI;runUI=function(mode,tab){_ruiLB(mode,tab);if(mode!=='home')re
    Left: wordmark, callsign, large buttons (Continue only with a saved run; New Run asks first when a run is saved). Right: the latest version's
    notes (major updates only), Feedback / bug, the version. Seeded runs for development: open the page with #seed=<code>. ================= */
 /* What's new: the last major changes only; the heading always shows the current build version (Brenton 2026-11-14) */
-const NOTES={get v(){return BUILD.v},items:['LRF lay or sight aim fires direct; FCS lay fires indirect','Craters break roads; the Megatank leaves ruts','Upgrades grow your AS9, and items show on it','Threat levels: win a run to unlock harder runs','Music that builds with Heat, and sound by distance']};
+const NOTES={get v(){return BUILD.v},items:['New boss: Drone Swarm. Kill the relay masts, then hit the post','LRF lay or sight aim fires direct; FCS lay fires indirect','Craters break roads; the Megatank leaves ruts','Upgrades grow your AS9, and items show on it','Threat levels: win a run to unlock harder runs','Music that builds with Heat, and sound by distance']};
 document.head.insertAdjacentHTML('beforeend','<style>'+
  '.fcS.home{flex-direction:row;gap:36px;align-items:stretch;flex-wrap:wrap}.fcS .hl{flex:1 1 320px;display:flex;flex-direction:column;justify-content:center;gap:10px;min-width:0}'+
  '.fcS .hl .wm{font:800 clamp(56px,9vw,110px)/.85 var(--fd);letter-spacing:.04em;color:var(--fg)}.fcS .hl .sub{font:600 16px var(--fd);letter-spacing:.24em;text-transform:uppercase;color:var(--mu)}'+
@@ -9299,7 +9300,7 @@ const _dmmKZ=drawMini;drawMini=function(){_dmmKZ();const L=enDots().filter(t=>t.
 const _rpKZ=rwsPick;rwsPick=function(n){for(const t of kzLive()){if(!rwsSeen(t)||t.hold)continue;const d=Math.hypot(t.x-px,t.z-pz);if(d<=rwsRng(n)&&ntLos(px,pz,t.x,t.z)>=1)return{t,d}}return _rpKZ(n)};
 /* ================= P6 E6 (BGGB). Jammers (Brenton 2026-11-23). A jammer is a static truck with a mast: no weapons, never moves, 1 HE round within 15 m
    kills it, 20 Supply. While any jammer of the current mission lives, the FCS link and automatic gun laying are down: orders come by voice only (DEG.comms),
-   LAY and Lay to data are off for every order and any aim point (the FCS still shows the data, so the gun can be laid by hand), the LAY button shows a jammed
+   LAY, Lay to data and LRF Send to FCS (P10-B) are off for every order and any aim point (the FCS still shows the data, so the gun can be laid by hand), the LAY button shows a jammed
    mark. Direct fire is not affected. The last jammer killed: everything comes back at once. Jammers are local to their mission (spawned in it, cleared with it)
    and stand on dry, drivable ground inside the map.
    A. Fire missions: replaces the random hand-laid order. 35% of Fire / Hot zone missions (Manual lay 'Occasional') have one marked jammer 300-600 / 450-800 /
@@ -9367,10 +9368,12 @@ const _stJ=step;step=function(dt,draw){_stJ(dt,draw);if(dt&&RUNS)jamTick()};
 const _mlJ=manLay;manLay=function(){return _mlJ()||jamOn()&&!dfOn()};
 const _dlJ=doLay;doLay=function(){if(jamOn()&&!dfOn()){beep(220,.15);const b=$('bLay');if(b){b.classList.remove('jamf');void b.offsetWidth;b.classList.add('jamf')}return}return _dlJ.apply(this,arguments)};
 const _toJ=toast;toast=function(t){if(jamOn()&&/^Manual lay/.test(String(t)))return;return _toJ.apply(this,arguments)};
-const _huJ=hud;hud=function(){_huJ.apply(this,arguments);const b=$('bLay');if(b)b.classList.toggle('jam',jamOn()&&!dfOn())};
+/* P10-B (Brenton 2026-11-29): every jammer also blocks LRF Send to FCS (lasing still measures) */
+const _lfJ=lrfToFcs;lrfToFcs=function(){if(jamOn()&&!dfOn()){beep(220,.15);const b=$('bLfc');if(b){b.classList.remove('jamf');void b.offsetWidth;b.classList.add('jamf')}toast('Jammed: Send to FCS down');return}return _lfJ.apply(this,arguments)};
+const _huJ=hud;hud=function(){_huJ.apply(this,arguments);const j=jamOn()&&!dfOn();for(const id of['bLay','bLfc']){const b=$(id);if(b)b.classList.toggle('jam',j)}};
 const _rfJ=renderFcs;renderFcs=function(){_rfJ.apply(this,arguments);const c=$('mlC');if(!c||!jamOn())return;const lt=layTarget();
  c.innerHTML='<span class="st bd">JAMMED</span> <span class="mu">FCS link and automatic laying down'+(lt?'. Lay by hand to AZ <b>'+p4(lt.b)+'</b> QE <b>'+p4(lt.q)+'</b> CH <b>'+lt.c+'</b>':'')+'.</span>'};
-document.head.insertAdjacentHTML('beforeend','<style>#bLay.jam{position:relative;color:'+JAM.col+';border-color:'+JAM.col+'}#bLay.jam::after{content:"";position:absolute;left:6px;top:6px;width:14px;height:14px;background:no-repeat center/contain url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="'+JAM.col+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12l4-6 4 12 4-12 4 12 4-6"/></svg>')+'")}#bLay.jamf{animation:jamf .4s}@keyframes jamf{0%,100%{transform:none}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}</style>');
+document.head.insertAdjacentHTML('beforeend','<style>#bLay.jam,#bLfc.jam{position:relative;color:'+JAM.col+';border-color:'+JAM.col+'}#bLay.jam::after,#bLfc.jam::after{content:"";position:absolute;left:6px;top:6px;width:14px;height:14px;background:no-repeat center/contain url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="'+JAM.col+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12l4-6 4 12 4-12 4 12 4-6"/></svg>')+'")}#bLay.jamf,#bLfc.jamf{animation:jamf .4s}@keyframes jamf{0%,100%{transform:none}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}</style>');
 /* the hunt: no route arrows until the objective is met; the objective card counts jammers */
 const _rdJ=routeDest;routeDest=function(){const R=RUNS,e=R&&R.cur;if(R&&runLive()&&!TUT&&e&&e.mode==='JAM'&&R.phase==='mission')return null;return _rdJ.apply(this,arguments)};
 const _ohJ=objHtml;objHtml=function(){const R=RUNS,e=R&&R.cur;if(!runLive()||TUT||!e||e.mode!=='JAM'||R.phase!=='mission')return _ohJ.apply(this,arguments);const n=JM.n,k=n-jamLive().length;
@@ -9934,7 +9937,7 @@ const _gfNs=gfxApply;gfxApply=function(){_gfNs();NL.sp.castShadow=false};NL.sp.c
 /* ================= Boss orders: regular enemies by map (Brenton 2026-11-27: map 1 bosses far too hard).
    Map 1: no regular waves and none left over when the boss starts. Map 2: half the waves (every second one skipped). Map 3: unchanged.
    The boss's own units stay: boss parts (t.boss) and the Redback's IFVs (rbifv) ================= */
-const bmReg=t=>!t.boss&&t.nt!=='rbifv';
+const bmReg=t=>!t.boss&&!t.dsm&&t.nt!=='rbifv'; /* P10-B: Drone Swarm masts are boss pieces too */
 const bmWave=()=>{const R=RUNS;if(!(R&&R.cur&&R.cur.boss&&R.maps>1))return true;if(!R.mi)return false;return R.mi!==1||(BS.wv=(BS.wv||0)+1)%2===1}; /* may this wave come? */
 const _nwBm=ntWave;ntWave=function(){if(!bmWave())return;return _nwBm.apply(this,arguments)};
 const _bsBm=bossStart;bossStart=function(e){_bsBm(e);BS.wv=0;const R=RUNS;if(R&&R.maps>1&&!R.mi)for(const t of ntLive())if(bmReg(t)){t.alive=false;sc.remove(t.g)}};
@@ -11001,4 +11004,199 @@ const _dmAF=drawMap;drawMap=function(){_dmAF();if(!RUNS||!runLive()||curTab!=='m
 /* ---- tick and reset ---- */
 const _stAF=step;step=function(dt,draw){_stAF(dt,draw);if(!dt)return;if(RUNS&&runLive()){for(const h of shells)if(h.afx)afTrail(h,h.p.x,h.p.y,h.p.z,1+Math.hypot(h.p.x-px,h.p.z-pz)/400);afIncoming();afZones(dt);afLaser()}else AFLZ.visible=false;afTick(dt);afStrip(dt)};
 const _rwAF=resetWorld;resetWorld=function(d){_rwAF(d);AFP.G.P.length=AFP.M.P.length=AFP.C.length=AFIN.length=0;for(const f of AFP.F){sc.remove(f.m);f.m.material.dispose()}AFP.F.length=0;AFLZ.visible=false;afTick(0)};
+/* ================= RUN-ONLY: P10-B Drone Swarm boss (Brenton 2026-11-29, plans/p6/drone-swarm-design.md rev 2, Gemini-reviewed).
+   5th boss in the draw. An off-map command post 12 km north of the map centre (no 3D model: a far silhouette on the north horizon) runs FPV drone
+   waves through 3 relay masts. The masts are jammers (r79): while one stands, LAY, Lay to data, the FCS link and LRF Send to FCS are down.
+   Masts: 110 HP x map (no Threat), normal damage. Positions: top middle inside the boss section, and 300-400 m in from the south corners.
+   Window: for 30 s after a mast falls the masts stop jamming and the post is ready to LAY (it becomes the aim if none is laid).
+   Shield (Brenton 2026-11-29): the post's health floor is (masts left / 3) of its full health; at the floor the shield is up (no damage)
+   until the next mast is down, so damage missed in one window can be made up in the next. No masts left: no floor.
+   Post hits: a compound, 50 m: an impact within 50 m does full shell damage, beyond that normal falloff (Brenton 2026-11-29).
+   Drones: a wave every 30 s from the boss start; a set = 1 drone (map 1) / 2 (maps 2-3) from the top middle; post at half health (phase 2):
+   2 sets, one from each top corner. 50 km/h straight at the AS9; within 100 m 1 Frag hull per 2 s each; within 3 m a crash for 8 (Frag; the
+   Tactical shield can block a crash, not the small fire); 180 s chase limit, then it falls. Health 1: the RWS (same priority as infantry, hit
+   chance x0.1), a main-gun round whose body passes within 1.5 m, or a blast whose full-damage zone covers it. The first hit on the post in each
+   window downs every airborne drone. Post destroyed: all drones down, boss won. Own random stream: the threat and hit streams are unchanged. ================= */
+const DSW={post:{z:-12000,hp:1000,r:50},mast:{hp:110,mul:[1,1.4,1.8],in:[300,400]},win:30,wave:30,set:[1,2,2],spd:50/3.6,alt:30,dive:250,
+ fire:{r:100,dmg:1,dt:2},crash:{r:3,dmg:8},life:180,pass:1.5,rwsK:.1,sw:3,clu:{w:25,d:15,h:6,near:400,weave:4},cine:10,col:{red:'#ff3b30',grey:'#9a9a9a',blue:'#38d6ff'}};
+/* SWARM (Brenton 2026-11-29, picked x3): each drone of the spec becomes sw drones with 1/sw of its damage, so a wave hurts the same but reads as a swarm.
+   Set size x sw; crash 8/sw; fire 1/sw hull every 2 s; RWS hit chance x0.1 x sw (it fires at the same rate, each kill is worth 1/sw: Brenton 2026-11-29) */
+DSW.set=DSW.set.map(n=>n*DSW.sw);DSW.crash.dmg/=DSW.sw;DSW.fire.dmg/=DSW.sw;DSW.rwsK*=DSW.sw;
+BOSS.kinds.push('ds');BOSS.ds={n:'Drone Swarm'};Object.defineProperty(BOSS.ds,'o',{get:()=>DS.on?dsStep():'Destroy the command post'}); /* the boss card's line is the current step */
+NTK.dsp={n:'Command post',m:'dsp',spd:0,stop:0,rel:0,dmg:0,veh:1};NTK.dsm={n:'Relay mast',m:'dsm',spd:0,stop:0,rel:0,dmg:0,veh:1};NTK.drn={n:'Drone',m:'drn',spd:0,stop:0,rel:0,dmg:0};
+Object.assign(EHP,{dsp:DSW.post.hp,dsm:DSW.mast.hp});Object.assign(SPK,{dsp:100,dsm:20});
+STORY.ds={b:'the drone swarm',sc:"the drone swarm's relays and launch teams",m:"Their drone command post {W} keeps sending swarms at our guns. Knock out its relays and launch teams, then we hit the post.",tg:['a relay station','a drone launch team']};
+BPH.v.ds="Command post's hurt. Drones coming from both corners.";
+const DSV={start:'Relay masts are jamming us, and drones are inbound. Take a mast down, then hit the command post.',mast:'Mast down. Thirty seconds, lay on the post.',
+ shield:'Command post is shielded. Take down the next mast.',all:'All jammers down. Post unshielded, fire at will.',down:'Drones down.'};
+/* the post: no model (an empty group off the map) */
+TPT.dsp=p=>{};
+/* a relay mast: a 12 m guyed lattice mast on a skid, cross arm, three whips, two dishes */
+TPT.dsm=p=>{const G=TMT.gun,D=TMT.drk;tBx(3.4,.4,2.4,D,p,0,.2,0);tBx(1.4,1.2,1.2,TMT.veh,p,-.8,1,0);
+ for(const[sx,sz]of[[-1,-1],[1,-1],[1,1],[-1,1]])tCy(.09,.09,12,G,p,sx*.35,6.4,sz*.35,undefined,4);
+ for(let i=1;i<12;i++){tBx(.8,.08,.08,G,p,0,.4+i,-.35);tBx(.8,.08,.08,G,p,0,.4+i,.35);tBx(.08,.08,.8,G,p,-.35,.4+i,0);tBx(.08,.08,.8,G,p,.35,.4+i,0)}
+ tBx(1.1,.9,1.1,D,p,0,12.4,0); /* emitter head (Gemini r1: reads without the icon) */
+ tBx(.12,.12,2.6,G,p,0,12.2,0);for(const s of[-1,0,1])tCy(.03,.03,2.2,G,p,0,13.4,s*1.2,undefined,4);
+ for(const s of[-1,1]){const d=tCy(.55,.55,.12,TMT.wht,p,s*.45,9.5,0,'x',12);d.rotation.y=s>0?0:Math.PI}
+ const gm=new THREE.LineBasicMaterial({color:0x2a2c28}),pts=[];for(const a of[0,2.094,4.189]){const ex=Math.cos(a)*7,ez=Math.sin(a)*7;pts.push(new THREE.Vector3(0,11.5,0),new THREE.Vector3(ex,0,ez),new THREE.Vector3(0,7,0),new THREE.Vector3(ex,0,ez))}
+ p.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts),gm))};
+/* a drone: ~1 m FPV quad, grey */
+/* one merged mesh per drone (vertex colours, one draw call: up to 20 in the air) */
+const DSM=noRng(()=>{const g=new THREE.Group(),C=c=>({color:new THREE.Color(c)}),b=C(0x8a8576),d=C(0x2a2a28),r=C(0x3e3d38),k=(geo,m,x,y,z,ry)=>{const q=new THREE.Mesh(geo,m);q.position.set(x,y,z);if(ry)q.rotation.y=ry;g.add(q)};
+ k(new THREE.BoxGeometry(.32,.14,.22),b,0,0,0);for(const a of[.785,2.356,3.927,5.498]){const x=Math.cos(a)*.36,z=Math.sin(a)*.36;k(new THREE.BoxGeometry(.5,.04,.05),d,x/2,0,z/2,-a);
+  k(new THREE.CylinderGeometry(.06,.06,.08,8),d,x,.05,z);k(new THREE.CylinderGeometry(.27,.27,.015,12),r,x,.1,z)}
+ k(new THREE.BoxGeometry(.18,.1,.12),C(0x3b3128),0,-.12,0);g.updateMatrixWorld(true);const P=[],N=[],Q=[];
+ g.traverse(m=>{if(!m.isMesh)return;const q=(m.geometry.index?m.geometry.toNonIndexed():m.geometry.clone()).applyMatrix4(m.matrixWorld),p=q.attributes.position,n=q.attributes.normal,c=m.material.color;
+  for(let i=0;i<p.count;i++){P.push(p.getX(i),p.getY(i),p.getZ(i));N.push(n.getX(i),n.getY(i),n.getZ(i));Q.push(c.r,c.g,c.b)}});
+ const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(P,3));G.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));G.setAttribute('color',new THREE.Float32BufferAttribute(Q,3));
+ return{G,M:new THREE.MeshStandardMaterial({vertexColors:true,roughness:.75,metalness:.25})}});
+const DSH=noRng(()=>({G:new THREE.CircleGeometry(.9,12).rotateX(-Math.PI/2),M:new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.35,depthWrite:false})}));
+const dsMesh=()=>{const m=new THREE.Mesh(DSM.G,DSM.M);m.scale.setScalar(1.5);m.userData.sh=new THREE.Mesh(DSH.G,DSH.M);sc.add(m.userData.sh);return m}; /* + a ground shadow (Gemini r1) */ /* x1.5: a 1 m quad was a speck at 25 m */
+const DS={on:0,post:null,m:[],dr:[],win:0,winT:-99,pulse:-99,nx:0,fl:1,sh:0,cl:0,q:Math.random,au:null,al:0,sil:null,said:{}};
+const dsOn=()=>!!(BS.on&&BS.k==='ds'&&DS.on);
+const dsLeft=()=>DS.m.filter(t=>t.alive);
+const dsFloor=()=>DS.post?DS.post.hp0*dsLeft().length/3:0;
+const dsWin=()=>DS.win&&T<DS.winT+DSW.win;
+/* marker state: jam (grey lock) / win (red reticle + ring) / sh (shield) / open (all masts down) */
+function dsState(){const P=DS.post;if(!P)return'jam';const n=dsLeft().length;if(!n)return'open';if(P.hp<=dsFloor()+.01&&n<3)return'sh';return dsWin()?'win':'jam'}
+const dsStep=()=>{const s=dsState(),n=dsLeft().length;return s==='open'?'Destroy the post':s==='win'?'Fire on the post':'Destroy a mast'};
+/* masts: dry drivable ground, searched outward from the wanted spot */
+function dsSpot(x0,z0,q){JM.sec=true;try{for(let r=0;r<=320;r+=40)for(let k=0;k<(r?10:1);k++){const a=q()*6.283,x=Math.round(x0+Math.cos(a)*r),z=Math.round(z0+Math.sin(a)*r);if(jamOk(x,z))return[x,z]}}finally{JM.sec=false}return[x0,z0]}
+function dsStart(){const R=RUNS,q=rng((R.seed|0)^0xd50e^((R.mi|0)*131));DS.q=q;const P=bossPart('dsp',0,DSW.post.z);P.hid=1;P.hold=true;
+ const mi=Math.min(2,R.mi|0),hp=DSW.mast.hp*DSW.mast.mul[mi],I=()=>rr_(q,DSW.mast.in[0],DSW.mast.in[1]),L=BSEC.on?BSEC.line:-HALF+BSEC.D,
+  at=[[rr_(q,-150,150),(-HALF+L)/2],[-HALF+I(),HALF-I()],[HALF-I(),HALF-I()]];
+ Object.assign(DS,{on:1,post:P,m:[],dr:[],win:0,winT:-99,pulse:-99,nx:T,sh:0,cl:0,al:0,said:{}});
+ at.forEach(([x0,z0],i)=>{const[x,z]=dsSpot(x0,z0,q),t=ntSpawn('dsm',x,z,{hold:true});t.dsm=1;t.mk=1;t.hid=0;t.jn='M'+(i+1);t.hp=t.hp0=hp;t.g.rotation.y=q()*6.283;DS.m.push(t);JM.list.push(t)});
+ JM.comms=true;DEG.comms=true;dsSil(1)}
+/* mast jamming follows the window: during it the masts leave the jammer list (r79 jamOn), after it the live ones come back */
+function dsJam(){const w=dsWin(),L=dsLeft();JM.list=JM.list.filter(t=>!t.dsm);if(!w)JM.list.push(...L);const on=jamLive().length>0;DEG.comms=on;JM.comms=on}
+function dsMastDown(t){const n=dsLeft().length;DS.pulse=T;if(!n){DS.win=0;hqSay(DSV.all)}else{DS.win=1;DS.winT=T;DS.cl=0;DS.sh=0;hqSay(DSV.mast)}dsJam();if(DS.win)dsAutoAim();if(curTab==='fcs')renderFcs()}
+function dsAutoAim(){const P=DS.post;if(!P||jamOn()&&!dfOn())return;if(aim&&layOn)return;const g=toG(P.x,P.z);aim={e:g.e,n:g.n,id:'POST'};if(typeof renderSoon==='function')renderSoon()}
+/* the post takes hits: compound radius, the floor, the first-hit drone clear */
+const _ntdDS=ntDmg;ntDmg=function(t,x,z,r,k){if(!t||t.nt!=='dsp')return _ntdDS.apply(this,arguments);if(!t.alive)return 0;
+ const d=Math.max(0,Math.hypot(t.x-x,t.z-z)-DSW.post.r),dd=dmgFall(d,r)*SHD*(k==null?1:k);if(dd<=0)return 0;
+ if(!DS.cl&&(dsWin()||DS.f&&DS.f.dsW===DS.winT)){DS.cl=1;dsClear()} /* a round fired in the window counts when it lands after it */
+ const f=dsFloor();if(t.hp<=f+.01){dsThud();return 1}t.hp=Math.max(f,t.hp-dd);
+ if(t.hp<=0){ntKill(t);return 1}if(f>0&&t.hp<=f+.01){dsThud();if(!DS.sh){DS.sh=1;hqSay(DSV.shield)}}dmgFx(t,t.hp/t.hp0);return 1};
+function dsThud(){beep(70,.28);setTimeout(()=>beep(52,.22),60)}
+const _fiDS=fire;fire=function(){const n0=FLY.length,r=_fiDS.apply(this,arguments);if(dsOn()&&dsWin())for(let i=n0;i<FLY.length;i++)FLY[i].dsW=DS.winT;return r};
+const _imDSf=impactI;impactI=function(f){DS.f=f;try{return _imDSf.apply(this,arguments)}finally{DS.f=null}};
+/* the post dies: every drone falls */
+const _nkDS=ntKill;ntKill=function(t){if(t&&t.nt==='drn')return dsDown(t,1);const a=t&&t.alive,r=_nkDS.apply(this,arguments);if(!a||t.alive||!DS.on)return r;
+ if(t.dsm)dsMastDown(t);else if(t===DS.post){for(const d of DS.dr.slice())dsDown(d,1)}return r};
+/* drones */
+/* a set: a loose cluster (25 m wide, 15 m deep, +/-6 m high); each drone keeps its slot until 400 m out, weaving 4 m side to side */
+function dsSet(x,z,n){const K=DSW.clu;for(let i=0;i<n;i++){const ox=rr_(DS.q,-K.w,K.w),oz=rr_(DS.q,-K.d,K.d),oy=rr_(DS.q,-K.h,K.h),g=dsMesh();sc.add(g);const y=H(x+ox,z+oz)+DSW.alt+oy;g.position.set(x+ox,y,z+oz);
+ DS.dr.push({g,x:x+ox,y,z:z+oz,ox,oy,ph:DS.q()*6.283,nt:'drn',hp:1,hp0:1,alive:true,t0:T,fT:T+DSW.fire.dt*DS.q(),drn:1})}}
+function dsWave(){const R=RUNS,n=DSW.set[Math.min(2,R.mi|0)],z=-HALF-40;if(BS.ph2){dsSet(-HALF+60,z,n);dsSet(HALF-60,z,n)}else dsSet(0,z,n)}
+function dsDown(d,quiet){if(!d.alive)return;d.alive=false;d.fall=1;d.vy=0;if(!quiet)beep(300,.05)}
+function dsDrop(d){const i=DS.dr.indexOf(d);if(i>=0)DS.dr.splice(i,1);sc.remove(d.g);if(d.g.userData.sh)sc.remove(d.g.userData.sh)}
+function dsClear(){let n=0;for(const d of DS.dr)if(d.alive){dsDown(d,1);n++}hqSay(DSV.down);DS.sky=T;if(n)beep(520,.2)}
+function dsFx(x,y,z,big){noRng(()=>{puff(x,y,z,0xffa24a,.5,.6,2,.9,.3);puff(x,y+.5,z,0x2a2826,3,1,5,.6,1)});if(big)noRng(()=>boom(new THREE.Vector3(x,y,z)));sfxAt(0,x,z,big?.5:.15)}
+function dsFly(dt){const L=DS.dr;for(let i=L.length-1;i>=0;i--){const d=L[i];
+ if(d.fall){d.vy-=9.8*dt;d.y+=d.vy*dt;d.g.position.y=d.y;d.g.rotation.z+=dt*4;const gy=Math.max(H(d.x,d.z),WL);if(d.y<=gy+.2){dsFx(d.x,gy+.3,d.z,0);dsDrop(d)}continue}
+ if(T-d.t0>=DSW.life){dsDown(d,1);continue}
+ const K=DSW.clu,h0=Math.hypot(px-d.x,pz-d.z)||1,f=Math.min(1,h0/K.near),lx=-(pz-d.z)/h0,lz=(px-d.x)/h0,w=(d.ox||0)*f+K.weave*f*Math.sin(T*1.3+(d.ph||0)), /* its slot beside the line to the AS9 */
+  tx=px+lx*w,tz=pz+lz*w,dx=tx-d.x,dz=tz-d.z,h=Math.hypot(dx,dz)||1,s=Math.min(DSW.spd*dt,h);d.x+=dx/h*s;d.z+=dz/h*s;const hh=Math.hypot(px-d.x,pz-d.z),gy=Math.max(H(d.x,d.z),WL),
+  alt=hh>=DSW.dive?DSW.alt+(d.oy||0)*f:2+(DSW.alt-2)*Math.max(0,hh-DSW.crash.r)/(DSW.dive-DSW.crash.r);d.y=gy+alt;d.g.position.set(d.x,d.y,d.z);const sh=d.g.userData.sh;if(sh)sh.position.set(d.x,gy+.15,d.z);d.g.rotation.y=Math.atan2(-dz,dx);
+ if(hh<=DSW.crash.r){runHit(DSW.crash.dmg,'a drone','frag');shake=Math.max(shake||0,.8);dsFx(d.x,d.y,d.z,1);d.alive=false;dsDrop(d);continue}
+ if(hh<=DSW.fire.r&&T>=d.fT){d.fT=T+DSW.fire.dt;const s0=IT.tsh;IT.tsh=1e12;try{runHit(DSW.fire.dmg,'drone fire','frag')}finally{IT.tsh=s0} /* the Tactical shield is kept for the crash */
+  noRng(()=>puff(d.x,d.y-.2,d.z,0xffe0a0,.15,.2,.5,1,0))}}}
+/* main gun: a round whose body passes within 1.5 m; a blast whose full-damage zone covers it (3D, from the burst on the ground) */
+const dsSeg=(a,b,p)=>{const vx=b.x-a.x,vy=b.y-a.y,vz=b.z-a.z,l2=vx*vx+vy*vy+vz*vz,k=l2?cl(((p.x-a.x)*vx+(p.y-a.y)*vy+(p.z-a.z)*vz)/l2,0,1):0;return Math.hypot(a.x+vx*k-p.x,a.y+vy*k-p.y,a.z+vz*k-p.z)};
+const _stDS=step;step=function(dt,draw){const on=dt&&dsOn()&&DS.dr.length,P=on?new Map(shells.map(h=>[h,h.p.clone()])):null;_stDS(dt,draw);if(!dt)return;
+ if(on)for(const h of shells){const a=P.get(h);if(!a)continue;for(const d of DS.dr)if(d.alive&&dsSeg(a,h.p,d)<=DSW.pass)dsDown(d)}
+ if(dsOn()&&runLive())dsTick(dt);else if(DS.au)DS.au.g.gain.value=0;
+ const sk=document.getElementById('dsSky');if(sk)sk.style.opacity=DS.sky&&T-DS.sky<1.2?String(.55*(1-(T-DS.sky)/1.2)):'0'};
+const _imDS=impactI;impactI=function(f){_imDS(f);if(!f||!f.own||f.a!=='HE'||!dsOn()||!f.imp)return;const p=toL(f.imp.e,f.imp.n),y=Math.max(H(p.x,p.z),WL),r=.25*25*rUp('dmg');
+ for(const d of DS.dr)if(d.alive&&Math.hypot(d.x-p.x,d.y-y,d.z-p.z)<=r)dsDown(d)};
+/* RWS: drones at infantry priority (nearest wins), hit chance x0.1 */
+const _rpDS=rwsPick;rwsPick=function(n){const o=_rpDS(n);if(!dsOn()||o&&o.t.nt==='kz')return o;let b=null;
+ for(const d of DS.dr){if(!d.alive)continue;const e=Math.hypot(d.x-px,d.z-pz);if(e<=rwsRng(n)&&(!b||e<b.d))b={t:d,d:e}}
+ if(!b)return o;if(!o||o.t.nt!=='inf'||b.d<o.d)return b;return o};
+const _rfDS=rwsFire;rwsFire=function(o,n){if(!o||!o.t||o.t.nt!=='drn')return _rfDS.apply(this,arguments);const p0=RWS.p0,p1=RWS.p1;RWS.p0*=DSW.rwsK;RWS.p1*=DSW.rwsK;
+ try{return _rfDS.apply(this,arguments)}finally{RWS.p0=p0;RWS.p1=p1}};
+/* each frame of the fight */
+function dsTick(dt){if(!BS.cine&&!DS.said.start){DS.said.start=1;hqSay(DSV.start)}
+ if(T>=DS.nx){DS.nx=T+DSW.wave;dsWave()}
+ if(DS.win&&!dsWin()){DS.win=0;dsJam()}else dsJam();
+ for(const t of dsLeft()){t.hold=true;t.mk=1;t.hid=0}dsFly(dt);dsAudio(dt)}
+/* clean up with the boss */
+const _beDS=bossEnd;bossEnd=function(){if(DS.on){for(const t of DS.m){if(t.alive){t.alive=false;sc.remove(t.g)}}JM.list=JM.list.filter(t=>!t.dsm);if(!jamLive().length){DEG.comms=false;JM.comms=false}
+  for(const d of DS.dr){sc.remove(d.g);if(d.g.userData.sh)sc.remove(d.g.userData.sh)}DS.dr=[];DS.m=[];DS.post=null;DS.on=0;dsSil(0);if(DS.au)DS.au.g.gain.value=0}return _beDS.apply(this,arguments)};
+/* regular waves: the post and masts do not count toward the live cap */
+const _nwDS=ntWave;ntWave=function(){if(!DS.on)return _nwDS.apply(this,arguments);const L=[DS.post,...DS.m].filter(t=>t&&t.alive);L.forEach(t=>t.alive=false);try{return _nwDS.apply(this,arguments)}finally{L.forEach(t=>t.alive=true)}};
+/* map 3: the boss's guarded r79 jammer goes near the top mast (the post is off the map) */
+const _jsDS=jamSpawn;jamSpawn=function(e){if(!DS.on||!JM.plan||JM.plan.c!=='boss')return _jsDS.apply(this,arguments);const P=DS.post,m=DS.m[0];if(P)P.boss=0;if(m)m.boss=1;
+ try{return _jsDS.apply(this,arguments)}finally{if(P)P.boss=1;if(m)m.boss=0}};
+/* objective card: the step leads */
+const _ohDS=objHtml;objHtml=function(){const R=RUNS;if(!dsOn()||R.phase!=='mission'||TUT)return _ohDS.apply(this,arguments);const n=dsLeft().length;
+ return'<div class="oh"><b>'+BOSS.ds.n+'</b><span>'+rIco('m-jam','i sm')+' '+n+'/3</span></div><div class="oq">'+dsStep()+'</div>'};
+/* map targets: masts (purple, M1-M3) and the post (tap snaps the aim); r79's own entries for the masts are replaced */
+const _rtDS=runTargets;runTargets=function(){const L=_rtDS.apply(this,arguments);if(!dsOn()||RUNS.phase!=='mission')return L;const o=L.filter(x=>!(x.t&&x.t.dsm));
+ for(const t of dsLeft()){const g=toG(t.x,t.z);o.push({e:g.e,n:g.n,id:t.jn,t,c:JAM.col})}
+ const P=DS.post,g=toG(P.x,P.z),s=dsState();o.push({e:g.e,n:g.n,id:'POST',t:P,c:s==='jam'?DSW.col.grey:s==='sh'?DSW.col.blue:DSW.col.red});return o};
+/* the state icon: lock / reticle (+ shrinking ring) / shield arc over a dim reticle; c = 2D context at (x, y), r px */
+function dsIco(c,x,y,r,s,k){c.save();c.translate(x,y);const C=DSW.col,pl=T-DS.pulse<1?1+.35*Math.sin((T-DS.pulse)*Math.PI):1;c.scale(pl,pl);c.lineWidth=Math.max(1.5,r*.16);c.lineCap='round';
+ c.fillStyle='rgba(16,18,20,.8)';c.beginPath();c.arc(0,0,r*.98,0,6.283);c.fill(); /* dark disc inside; the state rings sit outside it on the sky (Gemini r2) */
+ if(s==='jam'){c.strokeStyle=c.fillStyle=C.grey;c.beginPath();c.arc(0,-r*.2,r*.35,Math.PI,0);c.stroke();c.fillRect(-r*.5,-r*.2,r,r*.7)}
+ else{const col=s==='sh'?C.blue:C.red;c.strokeStyle=col;c.beginPath();c.arc(0,0,r*.6,0,6.283);c.stroke();for(const a of[0,1.571,3.142,4.712]){c.beginPath();c.moveTo(Math.cos(a)*r*.35,Math.sin(a)*r*.35);c.lineTo(Math.cos(a)*r*.9,Math.sin(a)*r*.9);c.stroke()}
+  const R=r*1.32,w=Math.max(3,r*.3),ring=(a0,a1,st,lw)=>{c.lineWidth=lw;c.strokeStyle=st;c.beginPath();c.arc(0,0,R,a0,a1);c.stroke()};
+  if(s==='win'){const f=cl(1-(T-DS.winT)/DSW.win,0,1),a1=-Math.PI/2+6.283*f; /* the window left: a thick red arc sweeping down over a pale track */
+   ring(0,6.283,'rgba(16,18,20,.75)',w+2);ring(0,6.283,'rgba(255,255,255,.3)',w);if(f>0)ring(-Math.PI/2,a1,C.red,w);
+   c.lineWidth=Math.max(1.5,r*.14);c.strokeStyle='#fff';c.beginPath();c.moveTo(Math.cos(a1)*(R-w*.8),Math.sin(a1)*(R-w*.8));c.lineTo(Math.cos(a1)*(R+w*.8),Math.sin(a1)*(R+w*.8));c.stroke()}
+  if(s==='sh'){c.fillStyle='rgba(56,214,255,.45)';c.beginPath();c.arc(0,0,R+w*.5,Math.PI,0);c.arc(0,0,r*.98,0,Math.PI,true);c.closePath();c.fill(); /* shield: a solid cyan dome over the reticle */
+   ring(Math.PI,6.283,'rgba(16,18,20,.75)',w*.5+2);ring(Math.PI,6.283,C.blue,w*.5);c.lineWidth=w*.5;c.beginPath();c.moveTo(-R-w*.25,0);c.lineTo(R+w*.25,0);c.stroke()}}
+ c.restore()}
+const _dmDS=drawMap;drawMap=function(){_dmDS.apply(this,arguments);if(!dsOn()||curTab!=='map'||!mc._dp)return;const dp=mc._dp,P=DS.post,g=toG(P.x,P.z),[a,b]=w2s(g.e,g.n);dsIco(mx,a-31*dp,b,9*dp,dsState()); /* left of the diamond: its label is on the right */
+ mx.fillStyle='#e5534b';for(const d of DS.dr)if(d.alive){const q=toG(d.x,d.z),[u,w]=w2s(q.e,q.n);mx.beginPath();mx.arc(u,w,2.5*dp,0,6.283);mx.fill()}};
+const _dmmDS=drawMini;drawMini=function(){_dmmDS.apply(this,arguments);if(!dsOn())return;const c=$('mm');if(!c.clientWidth)return;const g=c.getContext('2d'),dp=Math.min(devicePixelRatio,2),s=c.width/(HALF*2);g.setTransform(1,0,0,1,0,0);
+ g.fillStyle='#e5534b';for(const d of DS.dr)if(d.alive){g.beginPath();g.arc((d.x+HALF)*s,(d.z+HALF)*s,1.8*dp,0,6.283);g.fill()}
+ g.fillStyle=JAM.col;for(const t of dsLeft()){g.beginPath();g.arc((t.x+HALF)*s,(t.z+HALF)*s,3*dp,0,6.283);g.fill()}};
+/* 3D: the post marker on the north horizon (an edge arrow when off screen) and a jammer glyph over each mast */
+const dsV=new THREE.Vector3(),DSJ=typeof Path2D!=='undefined'?new Path2D('M12 22V9M9 22h6M8.5 3.5a5 5 0 0 0 0 7M15.5 3.5a5 5 0 0 1 0 7M5.5 1a9 9 0 0 0 0 12.5M18.5 1a9 9 0 0 1 0 12.5'):null;
+const _doDS=drawOvl;drawOvl=function(){_doDS.apply(this,arguments);if(!dsOn()||!RUN()||!runLive())return;const dp=tgc._dp||1,W=tgc.width,Hh=tgc.height,m=30*dp,P=DS.post;
+ dsV.set(P.x-cam.position.x,0,P.z-cam.position.z).normalize().multiplyScalar(600).add(cam.position);dsV.y=cam.position.y+4;dsV.project(cam);const beh=dsV.z>1;let x=(dsV.x+1)/2*W,y=(1-dsV.y)/2*Hh;
+ y-=70*dp; /* well above the horizon, clear of the top mast glyph and bracket on the same bearing */
+ if(!beh&&x>m&&x<W-m&&y>m&&y<Hh-m)dsIco(tgx,x,y,14*dp,dsState());else{let dx=x-W/2,dy=y-Hh/2;if(beh){dx=-dx;dy=-dy}const a=Math.atan2(dy,dx),r=Math.min(W/2-m,Hh/2-m)/Math.max(Math.abs(Math.cos(a)),Math.abs(Math.sin(a)));
+  dsIco(tgx,cl(W/2+Math.cos(a)*r,m,W-m),cl(Hh/2+Math.sin(a)*r,m,Hh-m),9*dp,dsState())}
+ if(!DSJ||sight)return;tgx.save();tgx.strokeStyle=JAM.col;tgx.lineCap='round';
+ for(const t of dsLeft()){dsV.set(t.x,H(t.x,t.z)+15,t.z);dsV.project(cam);if(dsV.z>1)continue;const u=(dsV.x+1)/2*W,w=(1-dsV.y)/2*Hh;if(u<0||u>W||w<0||w>Hh)continue;
+  tgx.setTransform(dp*.75,0,0,dp*.75,u-9*dp,w-44*dp);tgx.lineWidth=2.2;tgx.globalAlpha=dsWin()?.4:1;tgx.stroke(DSJ)}tgx.restore()};
+/* the boss bar carries the post's state icon */
+const _bhDS=bossHud;bossHud=function(on){_bhDS.apply(this,arguments);const h=$('bossHud');if(!h)return;let c=h.querySelector('canvas.dss');
+ if(!on||!BS.on||BS.k!=='ds'){if(c)c.remove();return}if(!c){c=document.createElement('canvas');c.className='dss';c.width=c.height=44;h.insertBefore(c,h.querySelector('.bb'))}
+ const x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,44,44);dsIco(x,22,22,12,dsState())};
+document.head.insertAdjacentHTML('beforeend','<style>#bossHud canvas.dss{width:22px;height:22px;flex:none}#dsSky{position:fixed;inset:0;pointer-events:none;z-index:25;opacity:0;background:radial-gradient(ellipse at 50% 0%,rgba(255,246,220,.9),rgba(255,246,220,0) 70%)}</style>');
+document.body.insertAdjacentHTML('beforeend','<div id="dsSky"></div>');
+/* the far silhouette: antenna farm + bunker on the north horizon at the post (one billboard, fog-tinted, no collision) */
+function dsSil(on){if(!DS.sil){DS.sil=noRng(()=>{const cv=document.createElement('canvas');cv.width=512;cv.height=128;const x=cv.getContext('2d');x.fillStyle='#fff';
+  x.beginPath();x.moveTo(30,128);x.lineTo(70,84);x.lineTo(350,84);x.lineTo(390,128);x.fill();x.fillRect(150,62,130,24);x.fillRect(320,70,40,16); /* bunker mass (Gemini r1: bolder) */
+  for(const[a,h]of[[110,86],[205,122],[250,108],[300,96]]){x.fillRect(a-4,128-h,8,h);x.fillRect(a-16,128-h+10,32,5)}
+  for(const[a,h,rr]of[[430,72,22],[480,58,16]]){x.fillRect(a-3,128-h+rr,6,h-rr);x.beginPath();x.arc(a,128-h+rr,rr,Math.PI*.15,Math.PI*1.15);x.fill()}
+  const t=new THREE.CanvasTexture(cv),m=new THREE.MeshBasicMaterial({map:t,transparent:true,fog:false,depthWrite:false,color:0x3a3c40}),me=new THREE.Mesh(new THREE.PlaneGeometry(1400,350),m);me.renderOrder=-.4;return me})}
+ const s=DS.sil;if(!on){sc.remove(s);return}s.position.set(0,dsFarY(0,DSW.post.z)+150,DSW.post.z);sc.add(s)}
+function dsFarY(x,z){if(typeof farG==='undefined'||!farMesh)return 0;const p=farG.attributes.position,ox=x-farMesh.position.x,oz=z-farMesh.position.z;let b=1e18,y=0;
+ for(let i=0;i<p.count;i+=1){const dx=p.getX(i)-ox,dz=p.getZ(i)-oz,d=dx*dx+dz*dz;if(d<b){b=d;y=p.getY(i)}}return y+farMesh.position.y}
+const _stSil=step;step=function(dt,draw){_stSil(dt,draw);const s=DS.sil;if(s&&s.parent&&draw&&typeof farU!=='undefined'){const f=farU.fogC.value;s.material.color.setRGB(f.r*.38,f.g*.38,f.b*.42);s.lookAt(cam.position.x,s.position.y,cam.position.z)}};
+/* the cinematic (10 s): mast 1 -> mast 2 -> mast 3 -> the north horizon with the post -> the first drone set flying in */
+const _ltDS=layTick;layTick=function(){const C=BS.cine;if(!C||BS.k!=='ds'||!DS.on)return _ltDS.apply(this,arguments);const c0=BOSS.cine;BOSS.cine=DSW.cine;C.g=null;try{_ltDS.apply(this,arguments)}finally{BOSS.cine=c0}if(!BS.cine)return;
+ const e=T-C.t0,sh=[2.3,4.6,6.9,8.4,10];let i=sh.findIndex(s=>e<s);if(i<0)i=4;const k=(e-(i?sh[i-1]:0))/(sh[i]-(i?sh[i-1]:0));
+ if(i<3){const t=DS.m[i];if(!t)return;const y=H(t.x,t.z),a=(i*2.1)+k*.5;cam.position.set(t.x+Math.cos(a)*(34-6*k),y+9+4*k,t.z+Math.sin(a)*(34-6*k));cam.lookAt(t.x,y+8,t.z);return}
+ if(i===3){const y=H(0,-HALF+40)+60;cam.position.set(0,y-10*k,-HALF+260-40*k);cam.lookAt(0,DS.sil?DS.sil.position.y:y,DSW.post.z);return}
+ const d=DS.dr.find(q=>q.alive);if(!d)return;cam.position.set(d.x+18,d.y+6-2*k,d.z+34-8*k);cam.lookAt(d.x,d.y,d.z)};
+/* audio: FPV rotor buzz for the nearest drone (r68 distance law, faded in from 1500 m), whine while firing (inside 100 m), alarm before a crash */
+const DSA={far:1500,full:1100,g:.35,f0:190};
+function dsAudio(dt){if(!AC)return;let d=1e9,n=0;for(const q of DS.dr)if(q.alive){n++;const e=Math.hypot(q.x-px,q.y-(H(px,pz)+2),q.z-pz);if(e<d)d=e}
+ if(!DS.au){if(!n)return;const o=AC.createOscillator(),o2=AC.createOscillator(),ns=AC.createBufferSource(),nf=AC.createBiquadFilter(),ng=AC.createGain(),f=AC.createBiquadFilter(),g=AC.createGain(),lfo=AC.createOscillator(),lg=AC.createGain();
+  o.type='sawtooth';o2.type='square';o2.detune.value=14;ns.buffer=AC.nb;ns.loop=true;nf.type='bandpass';nf.frequency.value=2400;nf.Q.value=.8;ng.gain.value=.18;f.type='bandpass';f.frequency.value=900;f.Q.value=.5;g.gain.value=0;
+  lfo.frequency.value=23;lg.gain.value=6;lfo.connect(lg);lg.connect(o.frequency);lg.connect(o2.frequency);o.connect(f);o2.connect(f);ns.connect(nf);nf.connect(ng);ng.connect(f);f.connect(g);g.connect(mg);o.start();o2.start();ns.start();lfo.start();DS.au={o,o2,f,g}}
+ const c=AC.currentTime,lv=n?sfxGain(d,DSA.g)*Math.min(1,Math.max(0,(DSA.far-d)/(DSA.far-DSA.full)))*Math.min(2.4,Math.sqrt(n)):0,hz=DSA.f0*(d<=DSW.fire.r?1.45:1)*(1+Math.min(.15,n*.02));
+ DS.au.g.gain.setTargetAtTime(lv,c,.2);DS.au.o.frequency.setTargetAtTime(hz,c,.25);DS.au.o2.frequency.setTargetAtTime(hz*1.5,c,.25);DS.au.f.frequency.setTargetAtTime(d<=DSW.fire.r?1600:900,c,.3);
+ if(n&&d<=DSW.fire.r&&!DS.wh){DS.wh=1;beep(1250,.12)}else if(d>DSW.fire.r*1.2)DS.wh=0;
+ if(n&&d<18&&T>=DS.al){DS.al=T+.22;beep(1700,.06)}}
+/* the map scan's red dots skip the post and the masts (purple targets instead) */
+const _edDS=enDots;enDots=function(){return _edDS.apply(this,arguments).filter(t=>t.nt!=='dsp'&&t.nt!=='dsm')};
+/* run board icon */
+document.body.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ri-bo-ds" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12h6M12 9v6"/><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7 8l3 3M17 8l-3 3M7 16l3-3M17 16l-3-3"/></symbol></svg>');
 </script>

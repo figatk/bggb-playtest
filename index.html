@@ -272,7 +272,7 @@ table.camp{width:100%;border-collapse:collapse;margin:8px 0 14px;font:400 13px v
 </script>
 <script>
 const MISSIONS=[{"id":"REG","name":"Registration","tag":"Adjust · precision","time":"06:40","start":"HIDE","brief":"Register the gun on RP1 (Knob Hill trig). KILO 31 adjusts until a burst lands within 25 m. A successful registration reduces error on every later mission.","legs":[{"type":"REG","fp":"A","obs":"K31","tgt":{"id":"RP1","e":15000,"n":18500,"r":5,"kind":"point","els":1,"desc":"Registration point, Knob Hill trig"},"ammo":"HE","fuze":"PD","adjust":true,"prec":true,"ffe":0,"moc":"WR"}],"sit":"The battery has just occupied the Moss Vale gun area. The meteorological data is two hours old and no gun has fired from here yet.","why":"Register the gun on RP1, the Knob Hill trig, so the battery knows its real error before the battle group needs fire.","win":"RP1 is recorded. Corrections from the registration now apply to every mission you fire today, so later rounds land closer first time.","lose":"Registration was not achieved. Later missions will need longer adjustment, costing time and ammunition."},{"id":"ADJ","name":"Adjust Fire","tag":"Adjust · neutralise","time":"09:15","start":"HIDE","brief":"Enemy infantry platoon in the open. KILO 31 adjusts with HE PD, then fire for effect with 4 rounds VT. Effect required: neutralisation (10%).","legs":[{"type":"ADJ","fp":"A","obs":"K31","tgt":{"id":"AB1002","e":19600,"n":21900,"r":90,"kind":"soft","els":30,"desc":"Infantry platoon in the open"},"ammo":"HE","fuze":"PD","ffeFuze":"VT","adjust":true,"ffe":4,"moc":"WR","req":{"eff":0.1}}],"sit":"A Coy is advancing north of Moss Vale Station. An enemy infantry platoon is moving into the open ground on A Coy's left flank.","why":"Neutralise the platoon (about 10% casualties) so it cannot interfere with A Coy's advance for the next hour.","win":"The platoon has gone to ground and is pulling back. A Coy continues its advance.","lose":"The platoon is still effective and is engaging A Coy's lead section.","events":[{"at":"adj2","type":"move","de":160,"dn":-110}]},{"id":"NEUT","name":"Battery Neutralisation","tag":"FFE · battery · AMC","time":"11:30","start":"HIDE","brief":"Enemy mortar section. Battery fire for effect, 6 rounds per gun, at my command. Guns 2 and 3 fire with you. No adjustment, so register first for best results.","legs":[{"type":"NEUT","fp":"C","obs":"K32","guns":3,"tgt":{"id":"AB1003","e":21400,"n":20200,"r":70,"kind":"light","els":12,"desc":"Mortar section, 4 tubes, dug in"},"ammo":"HE","fuze":"PD","adjust":false,"ffe":6,"moc":"AMC","req":{"eff":0.1}}],"sit":"An enemy mortar section, dug in on the reverse slope, has been shelling C Coy for ten minutes. KILO 32 has it under observation.","why":"Battery fire for effect to neutralise the mortars so C Coy can reorganise. The guns fire at my command so all rounds arrive together.","win":"The mortars have stopped firing. C Coy reports no incoming.","lose":"Mortar fire continues on C Coy.","events":[{"at":"ffe1","type":"gunDown"}]},{"id":"DEST","name":"Destruction","tag":"Adjust · destroy · CB threat","time":"17:48","start":"HIDE","brief":"Enemy C2 node. KILO 32 adjusts precisely, to within 25 m, then you fire for effect with 12 rounds. Effect required: destruction (30%). Enemy counter-battery radar is active: its timer starts with your first round for effect, so displace before it answers.","cb":240,"legs":[{"type":"DEST","fp":"A","obs":"K32","tgt":{"id":"AB1004","e":24600,"n":19800,"r":50,"kind":"light","els":8,"desc":"C2 node, 3 vehicles and antenna farm"},"ammo":"HE","fuze":"PD","adjust":true,"prec":true,"ffe":12,"moc":"WR","req":{"eff":0.3}}],"sit":"Signals intercepts and drone imagery have located an enemy battalion command post. An enemy weapon-locating radar covers the area.","why":"Destroy the command post (about 30% damage) to break enemy command before tonight's attack. Expect counter-battery fire once you fire for effect.","win":"The command post is burning and its radio traffic has stopped.","lose":"The command post is still transmitting. The enemy attack will be coordinated.","events":[{"at":"ffe1","type":"jam"}]},{"id":"SUPP","name":"Immediate Suppression","tag":"Danger close · time standard","time":"14:10","start":"B","brief":"Troops in contact. B Company is 430 m from the enemy, so this is DANGER CLOSE. First round must land within 120 s of the order. No adjustment. Keep every round clear of friendlies.","legs":[{"type":"SUPP","fp":"B","obs":"K31","tgt":{"id":"AB1005","e":18300,"n":17900,"r":50,"kind":"soft","els":10,"desc":"Enemy section in contact"},"ammo":"HE","fuze":"VT","adjust":false,"ffe":4,"moc":"WR","danger":true,"timeStd":120}],"friendly":[{"e":18050,"n":17550,"desc":"B Coy 5 Pl"}],"sit":"B Coy's 5 Platoon is in contact with an enemy section only 430 m away and is pinned down in the open.","why":"Suppress the enemy immediately so 5 Platoon can break contact. This is danger close: every round must stay clear of the platoon.","win":"Enemy fire has slackened under the suppression and 5 Platoon has broken contact.","lose":"5 Platoon is still pinned down under fire."},{"id":"SMK","name":"Smoke Screen","tag":"Smoke · sustain","time":"10:20","start":"HIDE","brief":"Screen the Corrigan ford crossing from enemy observation. Keep all three screen points covered for 150 s. Cycle aim points in the FCS. Each cloud lasts about 100 s.","load":{"HE":18,"SMK":24,"ILL":6},"legs":[{"type":"SMK","fp":"A","obs":"K31","tgt":{"id":"AB1006","e":17300,"n":20250,"r":250,"kind":"screen","els":0,"desc":"Screen line, 3 points, 300 m apart","pts":[{"e":17000,"n":20100},{"e":17300,"n":20250},{"e":17600,"n":20400}]},"ammo":"SMK","fuze":"TIME","adjust":false,"ffe":12,"moc":"WR","req":{"cov":0.7,"dur":150}}],"sit":"B Coy must cross the creek at Corrigan ford in daylight. Enemy observers on the high ground north of the ford can see the crossing.","why":"Screen the crossing for 150 s to blind the observers while the company crosses.","win":"The company crossed behind the screen without casualties.","lose":"Gaps in the screen let the enemy see the crossing, and the company took fire."},{"id":"ILL","name":"Illumination","tag":"Night · continuous illum","time":"21:00","night":true,"start":"HIDE","brief":"Night. Provide continuous illumination over a suspected enemy patrol for 150 s. Each flare burns about 50 s, so time the next round before the last one dies.","legs":[{"type":"ILL","fp":"C","obs":"K31","tgt":{"id":"AB1007","e":19000,"n":20800,"r":200,"kind":"area","els":0,"desc":"Suspected enemy patrol, re-entrant"},"ammo":"ILL","fuze":"TIME","adjust":false,"ffe":6,"moc":"WR","req":{"cov":0.8,"dur":150}}],"sit":"Night. Listening posts report movement in a re-entrant between A and B Coy, possibly an enemy patrol probing the gap.","why":"Light the area continuously for 150 s so KILO 31 can identify the patrol and bring fire onto it.","win":"The patrol was caught under the flares and withdrew.","lose":"The light lapsed and the patrol slipped away in the dark."},{"id":"MRSI","name":"MRSI","tag":"Multiple rounds simultaneous impact","time":"07:05","start":"HIDE","brief":"Enemy SP gun section. Fire a 3-round MRSI: round 1 goes high with the longest time of flight. The FCS then lays each following round on a flatter trajectory with a shorter time of flight, so all three land together. Fire each round on its cue. Spread must be 3 s or less and the target neutralised (10%).","cb":150,"legs":[{"type":"MRSI","fp":"A","obs":"K31","tgt":{"id":"AB1008","e":14500,"n":18000,"r":60,"kind":"light","els":6,"desc":"Enemy SP gun section, 2 guns"},"ammo":"HE","fuze":"PD","adjust":false,"ffe":3,"moc":"MRSI","req":{"lay":2,"spread":3}}],"sit":"An enemy self-propelled gun section is firing on the battle group's echelon area.","why":"One gun, three rounds, one moment of impact: the crews get no warning to take cover. Neutralise the section.","win":"Surprise was complete. All three rounds arrived together and the section has stopped firing.","lose":"The rounds arrived spread out, so the crews took cover after the first one."},{"id":"TOT","name":"Battery Time on Target","tag":"TOT · battery","time":"05:25","start":"HIDE","brief":"H-Hour fire plan. The battery fires so every round lands at the TOT. The FCS shows your fire time from the time of flight. First impact must be within 3 s of the TOT.","legs":[{"type":"TOT","fp":"C","obs":"K32","guns":3,"tgt":{"id":"AB1009","e":22200,"n":24600,"r":120,"kind":"soft","els":40,"desc":"Enemy company assembly area"},"ammo":"HE","fuze":"VT","adjust":false,"ffe":3,"moc":"TOT","tot":200,"req":{"eff":0.1,"tot":3}}],"sit":"H-Hour for the battle group attack on Tarrin. An enemy company is still in its assembly area on the approach.","why":"All three guns land together at the time on target to neutralise the company the moment the attack starts.","win":"The assembly area was hit as one, and the attack went in against light resistance.","lose":"The fire was not concentrated in time, and the enemy company was alerted.","events":[{"at":"tot","type":"totShift","dt":60}]},{"id":"SCOOT","name":"Shoot and Scoot","tag":"2 targets · 2 FPs · CB","time":"18:12","start":"HIDE","brief":"Raid. Engage AB1010 from FP A, then march order and displace to FP B before counter-battery fire arrives. Engage AB1011 from FP B and displace again.","cb":75,"legs":[{"type":"SCOOT","fp":"A","obs":"K31","tgt":{"id":"AB1010","e":20100,"n":19100,"r":60,"kind":"light","els":8,"desc":"Logistics vehicles halted"},"ammo":"HE","fuze":"PD","adjust":false,"ffe":4,"moc":"WR","req":{"lay":2}},{"type":"SCOOT","fp":"B","obs":"K32","tgt":{"id":"AB1011","e":23300,"n":21400,"r":60,"kind":"light","els":8,"desc":"Air defence radar and launcher"},"ammo":"HE","fuze":"PD","adjust":false,"ffe":4,"moc":"WR","req":{"lay":2}}],"sit":"Raid. Enemy logistics vehicles have halted on the main road and an air defence radar has set up behind them. Enemy counter-battery fire answers in about 75 s.","why":"Hit each target, then move before the counter-battery fire lands. Keeping the gun alive matters as much as the effect.","win":"Both targets were hit and the gun survived to fire again.","lose":"The raid did not achieve its effect, or the gun was caught by counter-battery fire."},{"id":"DEG","name":"Degraded Operations","tag":"FCS fault · voice · check fire","time":"12:50","start":"HIDE","brief":"Your FCS has failed and the data link is down. The CP sends gun data by voice: enter AZ, QE and charge by hand. Expect a CHECK FIRING when aircraft transit the ACA.","deg":{"fcs":true,"comms":true},"events":[{"at":"ffe1","type":"checkfire","dur":25}],"legs":[{"type":"DEG","fp":"C","obs":"K31","tgt":{"id":"AB1012","e":20500,"n":21200,"r":80,"kind":"soft","els":20,"desc":"Enemy platoon digging in"},"ammo":"HE","fuze":"PD","adjust":true,"ffe":4,"moc":"AMC","req":{"eff":0.1}}],"sit":"Electronic attack has knocked out your FCS and data link. An enemy platoon is digging in above C Coy's route forward.","why":"Neutralise the platoon using voice orders and manual laying. Aircraft use ACA SABRE, so expect a check firing.","win":"The platoon has abandoned its position and C Coy's route is clear.","lose":"The platoon is still dug in above C Coy's route."},{"id":"DF","name":"Direct Fire","tag":"Sight · LRF · close defence","time":"16:30","start":"HIDE","brief":"Enemy armour is closing on the gun area from the north. Occupy FP D and go into action. Red brackets and the compass show each tank. Drill: open the Sight (V), turn toward a tank, press LRF (L) to lase it, press LAY (G) so the FCS lays the gun with superelevation and lead, then FIRE (Space). Hit 4 targets within 240 s.","legs":[{"type":"DF","fp":"D","tgt":{"id":"DF","e":0,"n":0,"r":0,"kind":"df","els":6,"desc":"6 armour targets, 250 to 550 m"},"ammo":"HE","fuze":"PD","adjust":false,"ffe":0,"moc":"WR","timeStd":240,"req":{"hits":4}}],"sit":"Enemy armour has broken through the screen and is closing on the gun area from the north.","why":"Defend the gun area: the AS9 engages over open sights to break up the attack.","win":"The armour attack was broken up short of the gun area.","lose":"The armour reached the gun area."}];
-const BUILD={"v":"10.2.0","c":"b92e8bb"};
+const BUILD={"v":"10.3.0","c":"3036fd4"};
 /* ================= util ================= */
 const $=i=>document.getElementById(i),cl=(v,a,b)=>Math.max(a,Math.min(b,v)),D=Math.PI/180,wr=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const MIL=3200/Math.PI,wm=m=>((m%6400)+6400)%6400,dm_=m=>{m=wm(m);return m>3200?m-6400:m};
@@ -1808,7 +1808,7 @@ function step(dt,draw){if(RUN())T+=dt;
  for(let i=shells.length-1;i>=0;i--){const h=shells[i];if(h.life!=null){h.life-=dt;h.p.addScaledVector(h.v,dt);h.m.position.copy(h.p);if(h.life<=0){sc.remove(h.m);shells.splice(i,1)}continue}
   SH0.copy(h.p);const dh_=dt*(h.tk||1);if(!h.flat)h.v.y-=GRV*dh_;h.p.addScaledVector(h.v,dh_); /* h.tk: BGGB Shell speed runs the round's clock faster, same path */h.m.position.copy(h.p);
   /* swept hit: the round moves ~5-16 m an update, more than a target is wide, so test the whole path since the last update and stop at the first body it meets */
-  let hitT=null,hs=2;{const dx=h.p.x-SH0.x,dz=h.p.z-SH0.z,L2=dx*dx+dz*dz||1e-9;for(const t of dft){if(!t.alive)continue;const s_=cl(((t.x-SH0.x)*dx+(t.z-SH0.z)*dz)/L2,0,1),x=SH0.x+dx*s_,z=SH0.z+dz*s_,y=SH0.y+(h.p.y-SH0.y)*s_;
+  let hitT=null,hs=2;{const dx=h.p.x-SH0.x,dz=h.p.z-SH0.z,L2=dx*dx+dz*dz||1e-9;for(const t of dft){if(!t.alive)continue;if(t.men&&typeof infSweep==='function'){const q=infSweep(t,SH0,h.p,hs);if(q<hs){hitT=t;hs=q}continue} /* BGGB infantry: each man's own body (r103) */const s_=cl(((t.x-SH0.x)*dx+(t.z-SH0.z)*dz)/L2,0,1),x=SH0.x+dx*s_,z=SH0.z+dz*s_,y=SH0.y+(h.p.y-SH0.y)*s_;
    if(s_<hs&&Math.hypot(t.x-x,t.z-z)<5&&y-H(t.x,t.z)<(t.hh||4.5)&&y>=H(x,z)){hitT=t;hs=s_}}
    if(hitT)h.p.set(SH0.x+dx*hs,SH0.y+(h.p.y-SH0.y)*hs,SH0.z+dz*hs)}
   if(hitT||h.p.y<H(h.p.x,h.p.z)||Math.abs(h.p.x)>HALF||Math.abs(h.p.z)>HALF){h.p.y=Math.max(h.p.y,H(h.p.x,h.p.z));const dl=Math.hypot(h.p.x-px,h.p.z-pz);
@@ -5656,8 +5656,8 @@ const _rwRH=resetWorld;resetWorld=function(def){_rwRH(def);RH.fix=RH.wk=null;RH.
 const NTK={scout:{n:'Scout car',m:'truck',spd:9,stop:1800,rel:0,dmg:0},inf:{n:'Infantry section',m:'man',spd:1.1,stop:300,rel:12,dmg:7,hit:.2},ifv:{n:'IFV',m:'ifv',spd:8,stop:1400,rel:8,dmg:3,hit:.15,ac:1,veh:1}}; /* ac: fires an autocannon (every other shooter fires rockets); veh: a vehicle. Code tests these, never the type name, so a new type behaves by its row */
 NTK.scout.veh=1;
 const RT={next:0,rr:rng(99)};
-function ntSpawn(kind,x,z,o){const g=new THREE.Group();noRng(()=>{if(kind==='inf')for(let i=0;i<3;i++){const m=new THREE.Group();TPT.man(m);m.position.set(i*2.8-2.8,0,(i%2)*1.8);g.add(m)}else TPT[NTK[kind].m](g)});
- g.position.set(x,H(x,z),z);sc.add(g);const t={g,x,z,alive:true,vx:0,vz:0,nt:kind,fireT:T+rr_(RT.rr,3,8),hold:!!(o&&o.hold),seen:0};dft.push(t);return t}
+function ntSpawn(kind,x,z,o){const g=new THREE.Group();if(kind!=='inf')noRng(()=>TPT[NTK[kind].m](g)); /* infantry men are separate entities with instanced bodies (r103) */
+ g.position.set(x,H(x,z),z);sc.add(g);const t={g,x,z,alive:true,vx:0,vz:0,nt:kind,fireT:T+rr_(RT.rr,3,8),hold:!!(o&&o.hold),seen:0};if(kind==='inf')infMen(t);dft.push(t);return t}
 const ntLive=()=>dft.filter(t=>t.alive&&t.nt);
 /* waves: every 35-50 s the heat band decides what comes, from the mission's spawn ring */
 function ntWave(){const R=RUNS,e=R.cur,h=R.heat,sp=e.spawns;if(!sp.length||ntLive().length>=6+(R.maps>1&&e.elite?ELITE.add+(R.mi||0):0))return;const at=()=>{const p=sp[Math.floor(RT.rr()*sp.length)];return[p[0]+rr_(RT.rr,-60,60),p[1]+rr_(RT.rr,-60,60)]};
@@ -6686,8 +6686,8 @@ const pbfK=r=>r<1000&&itN('pbf')?1+.25*itN('pbf'):1;
 const _dV=new THREE.Vector3();
 let manCov=()=>1; /* P6 S11 (r71): cover between the impact and a man halves his damage */
 function ntDmg(t,x,z,r,k){if(!t.alive)return 0;
- if(t.nt==='inf'){if(!t.men){t.g.updateMatrixWorld(true);t.men=t.g.children.slice(0,3).map(m=>({m,hp:EHP.inf*hpMul()}));t.mh0=t.men[0].hp}
-  let hit=0;for(const u of t.men){if(u.hp<=0)continue;u.m.getWorldPosition(_dV);const dd=dmgFall(Math.hypot(_dV.x-x,_dV.z-z),r)*SHD*k*manCov(t,_dV,x,z,u);if(dd>0){u.hp-=dd;hit=1;if(u.hp<=0)u.m.visible=false}}
+ if(t.nt==='inf'){if(!t.mh0)infHp(t,1); /* each man's own body, wherever he stands (r103) */
+  let hit=0;for(const u of t.men){if(u.hp<=0)continue;_dV.set(u.x,0,u.z);const dd=dmgFall(Math.hypot(u.x-x,u.z-z),r)*SHD*k*manCov(t,_dV,x,z,u);if(dd>0){u.hp-=dd;hit=1}}
   if(!hit)return 0;if(t.men.every(u=>u.hp<=0)){ntKill(t);return 1}dmgFx(t,t.men.reduce((s,u)=>s+Math.max(0,u.hp),0)/(t.mh0*t.men.length));return 1}
  const dd=dmgFall(Math.hypot(t.x-x,t.z-z),r)*SHD*k;if(dd<=0)return 0;if(t.hp==null)t.hp=t.hp0=EHP[t.nt]*hpMul();t.hp-=dd;
  if(t.hp<=0){ntKill(t);return 1}dmgFx(t,t.hp/t.hp0);return 1}
@@ -6695,7 +6695,7 @@ const ntDmg0=ntDmg; /* the plain damage model, before ammo effects and boss modi
 /* our indirect HE: every threat in the radius takes falloff damage */
 function dmgArea(x,z,r){const k=shRollAt(x,z)/SHD;for(const t of ntLive())ntDmg(t,x,z,r,k)}
 /* a direct fire hit: full damage on the target, splash (Barrel radius) on what stands near it; Point-blank fuze +25% each inside 1 km */
-function dmgDirect(t,rng_,p){const k=pbfK(rng_)*(p?shRollAt(p.x,p.z):shRoll())/SHD,r=DFS*rUp('dmg'),x=t.x,z=t.z;for(const o of ntLive())ntDmg(o,x,z,o===t?Math.max(r,4):r,k)}
+function dmgDirect(t,rng_,p){const k=pbfK(rng_)*(p?shRollAt(p.x,p.z):shRoll())/SHD,r=DFS*rUp('dmg'),c=t.nt==='inf'&&p?p:t,x=c.x,z=c.z; /* infantry: centred on the man the round struck */for(const o of ntLive())ntDmg(o,x,z,o===t?Math.max(r,4):r,k)}
 /* mission target elements */
 const _aHE15=applyHE;applyHE=function(p,fuze){if(!dmgOn())return _aHE15(p,fuze);const k=[];
  const pl=toL(p.e,p.n),sk=shRollAt(pl.x,pl.z);for(const t of TGT){if(!t.els.length)continue;const lr=((LR[t.kind]||LR.soft)[fuze]||20)*rUp('dmg');if(dst(p,t)>t.r+lr)continue;
@@ -7599,8 +7599,8 @@ function ramIn(x,z,pad){const c=Math.cos(psi),s=Math.sin(psi),dx=x-px,dz=z-pz,lx
 /* each man's own model is checked against the hull, wherever he has run to (cover is up to 25 m from his section, a hiding last man up to 40 m; play-test 2026-11-23:
    the old 12 m section-centre check missed men behind cover). Infantry: the man the hull covers dies; AT team: any man covered kills the whole team */
 function ramCrush(){for(const t of ntLive()){if(!ramSoft(t))continue;t.g.updateMatrixWorld(true);
- const ms=t.nt==='inf'&&t.men?t.men.filter(u=>u.hp>0).map(u=>u.m):t.g.children.slice(0,3);
- for(const m of ms){if(!t.alive)break;m.getWorldPosition(RAM.V);if(Math.abs(RAM.V.x-px)>12||Math.abs(RAM.V.z-pz)>12||!ramIn(RAM.V.x,RAM.V.z,RAM.pad))continue;
+ const ms=t.nt==='inf'?t.men.filter(u=>!(u.hp<=0)):t.g.children.slice(0,3);
+ for(const m of ms){if(!t.alive)break;if(m.isObject3D)m.getWorldPosition(RAM.V);else RAM.V.set(m.x,0,m.z);if(Math.abs(RAM.V.x-px)>12||Math.abs(RAM.V.z-pz)>12||!ramIn(RAM.V.x,RAM.V.z,RAM.pad))continue;
   if(t.nt==='inf')ntDmg0(t,RAM.V.x,RAM.V.z,1,1e3);else ntDmg0(t,t.x,t.z,1,1e3)}}} /* inf r 1: full damage on this man only (men stand 1.6 m apart) */
 const _stR=step;step=function(dt,draw){_stR(dt,draw);if(dt&&ramOn()&&Math.abs(v)*3.6>=RAM.crush)ramCrush()};
 /* a vehicle or boss part rammed: the knock (jolt, dust, scuff) stays, its collision toast and crash-fault rules are replaced by the ram rules */
@@ -8945,12 +8945,12 @@ function rwsMesh(){if(RWS.m)return RWS.m;noRng(()=>{const g=new THREE.Group(),M=
  const br=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,1,8),B);br.rotation.z=Math.PI/2;br.position.set(.75,.3,0);g.add(br);
  tur.updateMatrixWorld(true);const bx=new THREE.Box3().setFromObject(tur),top=tur.worldToLocal(new THREE.Vector3(0,bx.max.y,0)).y;g.position.set(-.6,top-.05,.8);tur.add(g);RWS.m=g;
  const tg=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3(1,0,0)]);RWS.trc=new THREE.Line(tg,new THREE.LineBasicMaterial({color:0xffd27a}));RWS.trc.visible=false;sc.add(RWS.trc)});return RWS.m}
-function rwsFire(o,n){const t=o.t,R=RUNS;if(!RWS.r)RWS.r=rng((R.seed||1)^0x5a5a);const mov=Math.hypot(t.x-(t.rwx??t.x),t.z-(t.rwz??t.z))/Math.max(.05,T-(t.rwt??T))>RWS.mv,hit=RWS.r()<rwsP(o.d,n,mov);
+function rwsFire(o,n){const t=o.t,R=RUNS;if(!RWS.r)RWS.r=rng((R.seed||1)^0x5a5a);const mov=Math.hypot(t.x-(t.rwx??t.x),t.z-(t.rwz??t.z))/Math.max(.05,T-(t.rwt??T))>RWS.mv,hit=RWS.r()<rwsP(o.d,n,mov),man=t.nt==='inf'?infPick(t,px,pz):null,tx=man?man.x:t.x,tz=man?man.z:t.z; /* infantry: the nearest man the station can see */
  const m=rwsMesh();m.visible=true;veh.updateMatrixWorld(true);const mp=m.localToWorld(new THREE.Vector3(.95,.3,0));
- /* aim: the station turns to the target */m.rotation.y=wr(Math.atan2(-(t.z-pz),t.x-px)-(veh.rotation.y+tur.rotation.y));
- const ex=hit?t.x:t.x+(RWS.r()-.5)*8,ez=hit?t.z:t.z+(RWS.r()-.5)*8,ey=H(ex,ez)+(hit?1.2:.2),P=RWS.trc.geometry.attributes.position;P.setXYZ(0,mp.x,mp.y,mp.z);P.setXYZ(1,ex,ey,ez);P.needsUpdate=true;RWS.trc.visible=true;RWS.trT=T+.15;
+ /* aim: the station turns to the target */m.rotation.y=wr(Math.atan2(-(tz-pz),tx-px)-(veh.rotation.y+tur.rotation.y));
+ const ex=hit?tx:tx+(RWS.r()-.5)*8,ez=hit?tz:tz+(RWS.r()-.5)*8,ey=H(ex,ez)+(hit?1.2:.2),P=RWS.trc.geometry.attributes.position;P.setXYZ(0,mp.x,mp.y,mp.z);P.setXYZ(1,ex,ey,ez);P.needsUpdate=true;RWS.trc.visible=true;RWS.trT=T+.15;
  noRng(()=>{puff(mp.x,mp.y,mp.z,0xffe0a0,.12,.3,.6,1,0);puff(ex,H(ex,ez)+.3,ez,0x9a8466,1,.6,1.5,.6,.4)});for(let i=0;i<4;i++)setTimeout(()=>beep(120+i*10,.03),i*70);
- if(!hit)return 0;KBY='rws';try{if(t.nt==='inf'){if(!t.men)ntDmg0(t,t.x+1e4,t.z,1,0); /* sets up the men */const u=(t.men||[]).find(q=>q.hp>0);if(u){u.hp=0;u.m.visible=false}if(!t.men||t.men.every(q=>q.hp<=0))ntKill(t);else dmgFx(t,t.men.filter(q=>q.hp>0).length/t.men.length)}
+ if(!hit)return 0;KBY='rws';try{if(t.nt==='inf'){if(!t.mh0)infHp(t,t.esc&&typeof ESC!=='undefined'?ESC.hp:1);if(man)man.hp=0;if(t.men.every(q=>q.hp<=0))ntKill(t);else dmgFx(t,t.men.filter(q=>q.hp>0).length/t.men.length)}
  else{if(t.hp==null)t.hp=t.hp0=EHP[t.nt]*hpMul();t.hp-=RWS.dmg;if(t.hp<=0)ntKill(t);else dmgFx(t,t.hp/t.hp0)}}finally{KBY=null}return 1}
 const _stRws=step;step=function(dt,draw){_stRws(dt,draw);const R=RUNS;if(RWS.trc&&RWS.trc.visible&&T>RWS.trT)RWS.trc.visible=false;
  const n=R&&runLive()?rwsN():0;if(n&&!RWS.m)rwsMesh();if(RWS.m)RWS.m.visible=!!(R&&rwsN());if(!n||!dt||!RUN())return;
@@ -9059,7 +9059,7 @@ const _rmsS9=runModeStart;runModeStart=function(e){if(e&&e.mode==='ESCORT'&&e.co
 const escNext=()=>{let b=null;for(const t of ntLive())if(t.esc&&(!b||t.en<b.en))b=t;return b};
 /* 2x hit size: the impact point moves halfway to the target's centre; 2x HP set before the first hit */
 const _ntdS9=ntDmg;ntDmg=function(t,x,z,r,k){if(!t||!t.esc||!t.alive||!dmgOn())return _ntdS9(t,x,z,r,k);
- if(t.nt==='inf'&&!t.men){t.g.updateMatrixWorld(true);t.men=t.g.children.slice(0,3).map(m=>({m,hp:EHP.inf*hpMul()*ESC.hp}));t.mh0=t.men[0].hp}
+ if(t.nt==='inf'&&!t.mh0)infHp(t,ESC.hp);
  if(t.nt!=='inf'&&t.hp==null)t.hp=t.hp0=EHP[t.nt]*hpMul()*ESC.hp;
  const d=Math.hypot(t.x-x,t.z-z)/ESC.sz,h=_ntdS9(t,t.x+(x-t.x)/ESC.sz,t.z+(z-t.z)/ESC.sz,r,k);
  if(h&&d<r&&T>=(t.callT||0)){t.callT=T+ESC.cd;const dir=d<=.25*r;msg('HAMMER 0','EN'+(t.en||'')+(dir?' direct hit':' partial'),{cls:dir?'cp':'',voice:false})}return h};
@@ -9162,7 +9162,6 @@ const aiBehind=o=>{const dx=o.x-px,dz=o.z-pz,d=Math.hypot(dx,dz)||1,k=aiCr(o)+2;
 const aiFace=t=>{t.g.rotation.y=Math.atan2(-(pz-t.z),px-t.x)};
 /* move by our own rules (the flank waypoint and the move lock below leave these alone) */
 const aiMove=(t,x,z,s)=>{t.aiMv=1;try{ntStep(t,x,z,s)}finally{t.aiMv=0}return Math.hypot(x-t.x,z-t.z)<1};
-const AIC=[[-2.8,0,0],[0,0,1.8],[2.8,0,0]]; /* walking column (as spawned; enemy-vis V3: men 2.8 m apart) */
 /* flank waypoint + the move lock: a unit we move ourselves (cover, hiding, IFV side step, slow close) is not walked on by the old tick */
 const _nsAI=ntStep;ntStep=function(t,gx,gz,s){if(t.aiMv||!aiOn(t))return _nsAI(t,gx,gz,s);if(t.aiL)return;
  if(!t.fl0){t.fl0=1;const dx=t.x-gx,dz=t.z-gz,d=Math.hypot(dx,dz);if(aiMap()>=1&&t.nt!=='scout'&&d>NTK[t.nt].stop+200){
@@ -9174,31 +9173,32 @@ manCov=(t,p,x,z,u)=>{const o=u&&u.o;if(!o)return 1;const dx=p.x-x,dz=p.z-z,L2=dx
  return Math.hypot(x+dx*f-o.x,z+dz*f-o.z)<aiCr(o)?.5:1};
 const aiBusy=t=>t.rp||t.hd===1&&!(t.hdT<=T);
 /* r15's per-man list, made early so each man can get his own spot */
-const aiMen=t=>{if(!t.men){t.g.updateMatrixWorld(true);t.men=t.g.children.slice(0,3).map(m=>({m,hp:EHP.inf*hpMul()}));t.mh0=t.men[0].hp}return t.men};
-const _aV=new THREE.Vector3(),aiWp=m=>{m.parent.updateMatrixWorld(true);return m.getWorldPosition(_aV).clone()};
-/* a man runs to his spot (world x,z) at m/s; the section group stays put and keeps its heading */
-function aiRun(t,u,s){const th=t.g.rotation.y,c=Math.cos(th),sn=Math.sin(th),wx=u.tg.x-t.x,wz=u.tg.z-t.z,lx=wx*c-wz*sn,lz=wx*sn+wz*c,m=u.m.position,dx=lx-m.x,dz=lz-m.z,d=Math.hypot(dx,dz);
- if(d>.05){const k=Math.min(1,s/d);m.x+=dx*k;m.z+=dz*k}const w=aiWp(u.m);m.y=H(w.x,w.z)-H(t.x,t.z);u.m.rotation.y=Math.atan2(-(pz-w.z),px-w.x)-th;return d<.3}
-function aiCol(t,dt){t.g.children.slice(0,3).forEach((m,i)=>{const k=Math.min(1,dt*.8);m.position.x+=(AIC[i][0]-m.position.x)*k;m.position.z+=(AIC[i][2]-m.position.z)*k;m.position.y*=1-k;m.rotation.y*=1-k})}
+const aiMen=t=>{if(!t.mh0)infHp(t,1);return t.men};
+/* a man's world spot: men are entities with their own x,z (r103); a hitbox mesh is followed back to its man */
+const aiWp=q=>{const u=q.isObject3D?q.userData.man:q;return{x:u.x,z:u.z}};
+/* a man runs to his spot (world x,z) at s metres this step; the section anchor stays put and keeps its heading */
+function aiRun(t,u,s){const dx=u.tg.x-u.x,dz=u.tg.z-u.z,d=Math.hypot(dx,dz);if(d>.05){const k=Math.min(1,s/d);u.x+=dx*k;u.z+=dz*k;u.run=1}return d<.3}
+/* back into the section's tight wedge (r103 walks each man to his slot) */
+function aiCol(t){for(const u of t.men||[]){u.tg=null;u.run=0}}
 /* engaged = the section has fired at the gun or been hit. Then each man takes the nearest cover within 25 m (shared if need be),
    or with none in reach spreads at random 3-12 m (a quarter of sections do not spread) */
-function aiSpots(t){const used=new Map(),ns=AI.rr()<AI.noSpread;for(const u of aiMen(t)){if(u.hp<=0)continue;const w=aiWp(u.m),o=aiObs(w.x,w.z,AI.cvR);
+function aiSpots(t){const used=new Map(),ns=AI.rr()<AI.noSpread;for(const u of aiMen(t)){if(u.hp<=0)continue;const w=aiWp(u),o=aiObs(w.x,w.z,AI.cvR);
   if(o){const n=used.get(o)||0;used.set(o,n+1);const b=aiBehind(o),dx=o.x-px,dz=o.z-pz,L=Math.hypot(dx,dz)||1,sd=(n%2?1:-1)*Math.ceil(n/2)*1.2;u.tg={x:b.x-dz/L*sd,z:b.z+dx/L*sd,o};u.o=o} /* men sharing an object crouch side by side behind it, 1.2 m apart */else{u.o=null;if(ns)u.tg={x:w.x,z:w.z};else{const a=AI.rr()*6.283,r=rr_(AI.rr,AI.spr[0],AI.spr[1]),x=w.x+Math.cos(a)*r,z=w.z+Math.sin(a)*r;u.tg=aiOk(x,z)?{x,z}:{x:w.x,z:w.z}}}}}
 function aiInf(t,K,d,dt,fired){const spd=AI.run*Math.pow(.5,itN('wire'));
  if(fired||t.hit)t.eng=1;
- if(d>K.stop+30&&t.hd!==1){if(t.aiL){t.aiL=0;t.eng=0;t.spot=0;t.hd=null;for(const u of t.men||[])u.o=null}aiCol(t,dt);return} /* the gun moved off: regroup and walk on */
+ if(d>K.stop+30&&t.hd!==1){if(t.aiL){t.aiL=0;t.eng=0;t.spot=0;t.hd=null;for(const u of t.men||[])u.o=null}aiCol(t);return} /* the gun moved off: regroup and walk on */
  if(d<=K.stop+5&&!t.aiL){t.aiL=1;aiFace(t)}
- if(!t.aiL)return;if(!t.eng){aiCol(t,dt);return} /* halted, together, until engaged */
+ if(!t.aiL)return;if(!t.eng){aiCol(t);return} /* halted, together, until engaged */
  if(!t.spot){t.spot=1;aiSpots(t)}
  const L=aiMen(t).filter(u=>u.hp>0);
- if(L.length===1&&t.hd==null){t.hd=AI.rr()<AI.hideP?1:0;if(t.hd){const u=L[0],w=aiWp(u.m),dw=Math.hypot(w.x-px,w.z-pz),c=aiObs(w.x,w.z,AI.hideR,o=>o!==u.o&&Math.hypot(o.x-px,o.z-pz)>dw);if(c){u.tg=aiBehind(c);u.o=c}t.hdT=T+AI.hideT}}
+ if(L.length===1&&t.hd==null){t.hd=AI.rr()<AI.hideP?1:0;if(t.hd){const u=L[0],w=aiWp(u),dw=Math.hypot(w.x-px,w.z-pz),c=aiObs(w.x,w.z,AI.hideR,o=>o!==u.o&&Math.hypot(o.x-px,o.z-pz)>dw);if(c){u.tg=aiBehind(c);u.o=c}t.hdT=T+AI.hideT}}
  if(t.hd===1&&t.hdT<=T)t.hd=2;
  for(const u of L)if(u.tg)aiRun(t,u,spd*dt)}
 const _ntAI=ntTick;ntTick=function(dt){const on=RUNS&&runLive();if(on)NTK.ifv.stop=AI.ifvR[Math.min(2,aiMap())];
  const L=on?ntLive().filter(aiOn):[];for(const t of L)if(aiBusy(t))t.fireT=Math.max(t.fireT,T+.5); /* hiding or side-stepping: no fire */
  const n0=NTS.length;_ntAI(dt);if(!on)return;const shot=new Set(NTS.slice(n0).map(s=>s.s));
  for(const t of L){if(!t.alive||t.stun>T)continue;const K=NTK[t.nt],d=Math.hypot(px-t.x,pz-t.z);
-  if(t.los<1&&!aiBusy(t)&&t.hd!==2){if(t.aiL){t.aiL=0;t.eng=0;t.spot=0;for(const u of t.men||[])u.o=null}if(t.nt==='inf')aiCol(t,1);continue} /* no line of sight: the old tick closes in until it sees the gun */
+  if(t.los<1&&!aiBusy(t)&&t.hd!==2){if(t.aiL){t.aiL=0;t.eng=0;t.spot=0;for(const u of t.men||[])u.o=null}if(t.nt==='inf')aiCol(t);continue} /* no line of sight: the old tick closes in until it sees the gun */
   if(t.nt==='inf')aiInf(t,K,d,dt,shot.has(t));else if(t.nt==='ifv')aiIfv(t,K,d,dt,shot.has(t))}};
 function aiIfv(t,K,d,dt,fired){
  if(aiMap()>=1&&fired&&!t.rp&&++t.nb>=AI.rpN||t.nb==null&&(t.nb=fired?1:0)>=AI.rpN){t.nb=0;
@@ -9209,7 +9209,7 @@ const _rwAI=resetWorld;resetWorld=function(def){_rwAI(def);AI.fs=0;AI.rr=rng(71+
 const _ndAI=ntDmg;ntDmg=function(t){const h=_ndAI.apply(this,arguments);if(h&&t)t.hit=1;return h}; /* a hit engages a section */
 
 /* shots come from a living man, the next one each shot, not the section's start spot (issue 2026-11-30) */
-ntSrc=(t,next)=>{if(!t.men)return[t.x,t.z];const L=t.men.filter(u=>u.hp>0);if(!L.length)return[t.x,t.z];if(next)t.shI=(t.shI||0)+1;const w=aiWp(L[(t.shI||0)%L.length].m);return[w.x,w.z]};
+ntSrc=(t,next)=>{if(!t.men)return[t.x,t.z];const L=t.men.filter(u=>!(u.hp<=0));if(!L.length)return[t.x,t.z];if(next)t.shI=(t.shI||0)+1;const u=L[(t.shI||0)%L.length];if(next)u.fT=T; /* he kneels and fires (r103) */return[u.x,u.z]};
 /* ================= tutorial with a controller: while the pad is in use the goal chip and cards name pad buttons (PlayStation or Xbox names),
    a card is the pad's modal (focus on Got it, X presses it, nothing else acts), and the load screen / pause Controls show the pad table and a pad-labelled diagram ================= */
 gpMx=()=>typeof tutOn==='function'&&tutOn()&&!$('tuCard').hidden?$('tuCard'):null;
@@ -10168,7 +10168,7 @@ const EV_NODUST=new Set(['inf','at','stg','rail','egun','kz']); /* kz: the ute a
 function evTick(dt){EVU.day.value=TOD.dayF;EVS.acc+=dt;const dust=EVS.acc>=.18;if(dust)EVS.acc=0;const seen=new Set(),L=ntLive();
  /* the nearest moving vehicles get dust */
  const em=dust?L.filter(t=>!EV_NODUST.has(t.nt)&&t.evP).map(t=>[t,Math.hypot(t.x-t.evP[0],t.z-t.evP[1])/Math.max(.001,t.evP[2]),Math.hypot(t.x-px,t.z-pz)]).filter(a=>a[1]>1.5&&a[2]<2500).sort((a,b)=>a[2]-b[2]).slice(0,6):[];
- for(const t of L){seen.add(t);let s=EVS.map.get(t);if(!s){s=noRng(()=>new THREE.Mesh(EVS.g,EVS.m));s.userData.f=evFoot(t);s.renderOrder=1;sc.add(s);EVS.map.set(t,s)}
+ for(const t of L){if(t.men)continue; /* infantry: one blob per man (r103) */seen.add(t);let s=EVS.map.get(t);if(!s){s=noRng(()=>new THREE.Mesh(EVS.g,EVS.m));s.userData.f=evFoot(t);s.renderOrder=1;sc.add(s);EVS.map.set(t,s)}
   const f=s.userData.f,ry=t.g.rotation.y,c=Math.cos(ry),sn=Math.sin(ry),x=t.x+f.cx*c+f.cz*sn,z=t.z-f.cx*sn+f.cz*c,e=1.2,
    hx=(H(x+e,z)-H(x-e,z))/(2*e),hz=(H(x,z+e)-H(x,z-e))/(2*e);
   s.position.set(x,H(x,z)+.06,z);EVS.N.set(-hx,1,-hz).normalize();EVS.Q.setFromUnitVectors(EVS.Y,EVS.N);EVS.Q2.setFromAxisAngle(EVS.Y,ry);s.quaternion.copy(EVS.Q).multiply(EVS.Q2);s.scale.set(f.w,1,f.d);s.visible=t.g.visible!==false;
@@ -11314,6 +11314,112 @@ function dsAudio(dt){if(!AC)return;let d=1e9,n=0;for(const q of DS.dr)if(q.alive
 const _edDS=enDots;enDots=function(){return _edDS.apply(this,arguments).filter(t=>t.nt!=='dsp'&&t.nt!=='dsm')};
 /* run board icon */
 document.body.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ri-bo-ds" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12h6M12 9v6"/><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7 8l3 3M17 8l-3 3M7 16l3-3M17 16l-3-3"/></symbol></svg>');
+/* ================= BGGB infantry overhaul (Brenton 2026-12-10, design plans/p6/infantry-design.md rev 2).
+   - Every man of an 'inf' section is his own entity: x,z, heading, HP, pose. The section (t) stays the logical unit (map dot, LRF, kill count,
+     missions) and its anchor t.x,z is still moved by r3/r71 (flank waypoint, 300 m halt, fords).
+   - Team size 3 / 4 / 5 men on maps 1 / 2 / 3. Section fire rate unchanged (one shot per reload, from the next living man).
+   - Until engaged the men hold a tight wedge (2.2 m) on the anchor; once engaged r71 sends each to cover or a spread spot, where he goes prone.
+     The man who fires kneels, shoulders his RPG and fires from there; a dead man falls and stays.
+   - Hits: each man has a hitbox mesh (invisible, raycast by lasing) that follows him; direct rounds strike a man's own body (infSweep, 25-v4),
+     splash/effects/rams by his own position (r15/r26), the RWS shoots the nearest man it can see (infPick).
+   - Drawing: one InstancedMesh per body part and material (about 15 draw calls for all infantry). Jointed animation only within 400 m
+     (apparent: scaled by sight zoom); beyond, one fixed-pose whole man. Built under noRng; no game random draws. ================= */
+const INF={n:[3,4,5],sp:2.2,walk:1.6,run:2.5,lod:400,sc:1.8,cap:0,hb:{s:[.9,3.3],k:[.9,2.3],p:[3.2,.8]},ms:[],gr:null};
+/* wedge slot i: [forward, side] metres from the anchor (leader in front, then pairs back and out) */
+const infSlot=i=>{const k=Math.ceil(i/2);return[-k*INF.sp*.8,(i%2?1:-1)*k*INF.sp]};
+const infHead=(x,z)=>Math.atan2(-(pz-z),px-x);
+const INFHB=noRng(()=>({g:new THREE.BoxGeometry(1,1,1).translate(0,.5,0),m:new THREE.MeshBasicMaterial()})); /* three.js uuids draw Math.random: every object here is made under noRng */
+/* a section's men (called by ntSpawn): standing in the wedge, facing the gun */
+function infMen(t){const n=INF.n[Math.min(2,(RUNS&&RUNS.mi)||0)],h=infHead(t.x,t.z),c=Math.cos(h),s=Math.sin(h);t.men=[];
+ for(let i=0;i<n;i++){const[f,d]=infSlot(i),u={i,x:t.x+c*f+s*d,z:t.z-s*f+c*d,h,ph:i*1.7,v:0,pk:0,kk:0,df:0,dT:0,fT:-9,aT:-9};
+  const m=noRng(()=>new THREE.Mesh(INFHB.g,INFHB.m));m.visible=false;m.userData.man=u;m.raycast=function(r,o){if(!(u.hp<=0)&&t.alive)THREE.Mesh.prototype.raycast.call(this,r,o)};
+  u.m=m;t.g.add(m);t.men.push(u)}infSync(t)}
+/* HP set before the first hit (r15/r66/r69/r71): k = escort multiplier */
+function infHp(t,k){const h=EHP.inf*hpMul()*k;for(const u of t.men)if(u.hp==null)u.hp=h;t.mh0=h}
+const infLive=t=>t.men.filter(u=>!(u.hp<=0));
+/* the living man nearest (x,z) with line of sight from there (else the nearest) */
+function infPick(t,x,z){let b=null,bd=1e9,c=null,cd=1e9;for(const u of infLive(t)){const d=Math.hypot(u.x-x,u.z-z);if(d<cd){cd=d;c=u}if(d<bd&&ntLos(x,z,u.x,u.z)>=1){bd=d;b=u}}return b||c}
+/* a man's body for hits: standing, kneeling or prone (radius, height in m) */
+const infBody=u=>u.kk>.5?INF.hb.k:u.pk>.5?INF.hb.p:INF.hb.s;
+/* swept round A->B against each living man's body: the fraction along the path of the first man struck (else hs) */
+function infSweep(t,A,B,hs){const dx=B.x-A.x,dz=B.z-A.z,L2=dx*dx+dz*dz||1e-9;for(const u of t.men){if(u.hp<=0)continue;const s_=cl(((u.x-A.x)*dx+(u.z-A.z)*dz)/L2,0,1);if(s_>=hs)continue;
+  const x=A.x+dx*s_,z=A.z+dz*s_,y=A.y+(B.y-A.y)*s_,[w,ht]=infBody(u),g=H(u.x,u.z);if(Math.hypot(u.x-x,u.z-z)<w/2&&y-g<ht&&y>=H(x,z)-.5)hs=s_}return hs}
+/* the hitbox follows the man (section group local space) */
+function infSync(t){const h0=t.g.rotation.y,c=Math.cos(h0),s=Math.sin(h0),y0=H(t.x,t.z);for(const u of t.men){const m=u.m,dx=u.x-t.x,dz=u.z-t.z,[w,ht]=infBody(u);
+  m.position.set(dx*c-dz*s,H(u.x,u.z)-y0,dx*s+dz*c);m.rotation.y=u.h-h0;m.scale.set(w,ht,u.pk>.5?1:w)}}
+const wrA=a=>Math.atan2(Math.sin(a),Math.cos(a));
+/* sim step: men walk to their wedge slots (or r71 moved them to cover), turn, change pose. Deterministic, no random draws */
+function infTick(dt){if(!dt)return;for(const t of dft){if(!t.men||!t.g.parent)continue;const al=t.alive,h0=t.g.rotation.y,c=Math.cos(h0),s=Math.sin(h0),K=NTK.inf;
+  if(al&&K.rel&&t.los>=1&&t.fireT>T&&t.fireT-T<1.2&&Math.hypot(px-t.x,pz-t.z)<=K.stop+80){const L=infLive(t);if(L.length)L[((t.shI||0)+1)%L.length].aT=T} /* the next shooter takes aim */
+  for(const u of t.men){if(u.hp<=0||!al){if(!u.dT){u.dT=T;u.dp=u.pk>.5}u.df=Math.min(1,u.df+dt/.7);u.kk=Math.max(0,u.kk-dt*3);continue}
+   const x0=u.x,z0=u.z;let tg=null;
+   if(!u.tg){const[f,d]=infSlot(u.i);let wx=t.x+c*f+s*d,wz=t.z-s*f+c*d;if(depthAt(wx,wz)>.5){wx=t.x;wz=t.z} /* a slot in deep water (lake, creek): close on the anchor */const ex=wx-u.x,ez=wz-u.z,e=Math.hypot(ex,ez);if(e>.02){const k=Math.min(1,(e>6?INF.run:INF.walk)*dt/e);u.x+=ex*k;u.z+=ez*k}}
+   else tg=u.tg;
+   const mv=Math.hypot(u.x-x0,u.z-z0),iv=mv/dt;u.v+=(iv-u.v)*Math.min(1,dt*8);
+   const fire=T-u.fT<.9||T-u.aT<.15,prone=!!(t.eng&&tg&&Math.hypot(tg.x-u.x,tg.z-u.z)<.4);
+   u.kk=cl(u.kk+(fire?4:-3)*dt,0,1);u.pk=cl(u.pk+(prone&&!fire?2.5:-2.5)*dt,0,1);
+   const want=iv>.3?Math.atan2(-(u.z-z0),u.x-x0):(t.aiL||t.eng||fire)?infHead(u.x,u.z):h0;u.h+=cl(wrA(want-u.h),-5*dt,5*dt)}
+  infSync(t)}}
+const _ntInf=ntTick;ntTick=function(dt){_ntInf(dt);if(RUNS&&runLive())infTick(dt)};
+
+/* ---------- bodies: parts built at true size, pivot at the joint, model facing +x ---------- */
+const INFP=noRng(()=>{const S=EMT.sol,K_=EMT.kit,P=f=>{const g=ekBuild(new THREE.Group(),f);return g.children.map(o=>[o.geometry,o.material])};
+ return{
+  pel:P(k=>{k.put(k.B(.24,.22,.37),S,0,.04,0);k.put(k.B(.26,.06,.39),K_,0,.1,0)}),
+  tor:P(k=>{k.put(k.B(.27,.56,.41),S,0,.31,0);k.put(k.B(.3,.3,.43),K_,.02,.35,0);k.put(k.B(.2,.42,.33),K_,-.24,.33,0);k.rod([0,.56,0],[.01,.64,0],.055,.05,EMT.skin);ekHead(k,.02,.72,0)}),
+  arm:P(k=>{for(const s of[-1,1]){const hx=s<0?.36:.56;k.rod([0,0,s*.23],[.12,-.26,s*.25],.055,.05,S);k.rod([.12,-.26,s*.25],[hx,-.2,s*.05],.05,.045,S);k.put(k.B(.08,.09,.06),EMT.skin,hx,-.2,s*.05)}}),
+  rif:P(k=>ekRifle(k,.5,-.2,0,-.18)),
+  rpg:P(k=>{k.put(k.C(.045,.045,1.05,8),EMT.gun,0,0,0,0,0,1.5708);k.put(k.C(.03,.075,.24,8),K_,.62,0,0,0,0,-1.5708);k.put(k.B(.05,.12,.04),EMT.gun,.05,-.1,0)}),
+  thi:P(k=>k.rod([0,0,0],[0,-.43,0],.085,.075,S)),
+  shi:P(k=>{k.rod([0,0,0],[0,-.4,0],.072,.058,S);k.put(k.B(.28,.1,.13),K_,.05,-.43,0)})}});
+/* per part: instances per man */
+const INFN={pel:1,tor:1,arm:1,rif:1,rpg:1,thi:2,shi:2,farA:1,farB:1}; /* farA/farB: the far man, left or right foot forward (baked below) */
+function infGrow(n){INF.cap=n;for(const o of INF.ms)sc.remove(o),o.dispose&&o.dispose();INF.ms=[];INF.P={};
+ noRng(()=>{for(const k in INFP){INF.P[k]=INFP[k].map(([g,m])=>{const o=new THREE.InstancedMesh(g,m,n*INFN[k]);o.frustumCulled=false;o.castShadow=o.receiveShadow=true;o.count=0;o.instanceMatrix.setUsage(THREE.DynamicDrawUsage);INF.ms.push(o);return o})}
+  const b=new THREE.InstancedMesh(EVS.g,EVS.m,n);b.frustumCulled=false;b.renderOrder=1;b.count=0;INF.P.blob=[b];INF.ms.push(b)})}
+const IFM={R:new THREE.Matrix4(),B:new THREE.Matrix4(),P:new THREE.Matrix4(),T:new THREE.Matrix4(),A:new THREE.Matrix4(),L:new THREE.Matrix4(),X:new THREE.Matrix4(),Y:new THREE.Matrix4(),
+ Q:new THREE.Quaternion(),Qs:new THREE.Quaternion(),Qi:new THREE.Quaternion(),N:new THREE.Vector3(),V:new THREE.Vector3(),S:new THREE.Vector3(),U:new THREE.Vector3(0,1,0),n:{}};
+const imTR=(M,x,y,z,rz)=>M.makeRotationZ(rz).setPosition(x,y,z); /* translate then rotate about z (joint) */
+function infPut(k,M){if(IFM.bake){IFM.bake.push([k,M.clone()]);return}const c=IFM.n[k]++;for(const o of INF.P[k])o.setMatrixAt(c,M)}
+/* one man's matrices. Gait: stride matched to his speed (2.7 m a cycle walking, 3.6 m running at 1.8x) */
+/* body pitch: prone (face down, head forward), dead (falls back from standing; a prone man stays down) */
+const infPit=u=>{const dp=u.dp?1:0,pk=Math.max(u.pk,dp*u.df),fb=dp?0:u.df;return[dp,pk,fb]};
+function infPose(u,near){const F=IFM,sc_=INF.sc,y=H(u.x,u.z),[dp,pk,fb]=infPit(u),pit=-1.5708*pk+1.5708*fb,ox=-.9*pk+.9*fb,oy=.22*pk+.32*fb,lie=Math.max(pk,fb);
+ F.Q.setFromAxisAngle(F.U,u.h);
+ /* a man lying down follows the slope under him (standing men stay upright) */
+ if(lie>0){const e=1.2,x=u.x,z=u.z;F.N.set(-(H(x+e,z)-H(x-e,z))/(2*e),1,-(H(x,z+e)-H(x,z-e))/(2*e)).normalize();F.Qs.setFromUnitVectors(F.U,F.N);F.Qi.identity().slerp(F.Qs,lie);F.Q.premultiply(F.Qi)}
+ F.R.compose(F.V.set(u.x,y,u.z),F.Q,F.S.set(sc_,sc_,sc_));F.B.multiplyMatrices(F.R,imTR(F.T,ox,oy,0,pit));
+ if(!near){infPut(u.v>.3&&Math.sin(u.ph)<0?'farB':'farA',F.B);return} /* far: one baked man, stepping with his gait */
+ infLimbs(u,dp,pk)}
+/* the jointed limbs below the body matrix IFM.B */
+function infLimbs(u,dp,pk){const F=IFM;
+ const run=u.v>2,A=(run?.7:.42)*Math.min(1,u.v/.6)*(1-pk)*(1-u.kk)*(1-u.df),kn=(run?1.2:.7)*Math.min(1,u.v/.6)*(1-pk)*(1-u.kk)*(1-u.df),ph=u.ph,kk=u.kk*(1-u.df);
+ const hipY=.93-.43*kk-.03*A*Math.abs(Math.cos(ph)),lean=(run?.3:.08)*Math.min(1,u.v/.6)*(1-pk)-(T-u.fT<.25?.12:0);
+ F.P.multiplyMatrices(F.B,imTR(F.T,0,hipY,0,0));infPut('pel',F.P);
+ F.Y.multiplyMatrices(F.P,imTR(F.T,0,.04,0,-lean));infPut('tor',F.Y);
+ const aim=kk*.12,arm=1.5708*pk*(1-u.df)+(dp?.5:-1.3)*u.df+.04*Math.sin(2*ph)*A/.42+aim;
+ F.A.multiplyMatrices(F.Y,imTR(F.T,0,.51,0,arm));infPut('arm',F.A);
+ const fire=kk>.5;if(!fire)infPut('rif',F.A);
+ F.X.multiplyMatrices(F.Y,fire?imTR(F.T,.08,.56,.2,aim):imTR(F.T,-.27,.3,.12,.55+1.02*Math.max(pk,u.df)));infPut('rpg',F.X);
+ for(const sd of[-1,1]){const a=sd<0?ph:ph+Math.PI,th=A*Math.sin(a)+(sd<0?1.5708*kk:0),kb=-kn*Math.max(0,Math.cos(a))-1.5708*kk;
+  F.L.multiplyMatrices(F.P,imTR(F.T,0,0,sd*.11,th));infPut('thi',F.L);F.L.multiply(imTR(F.T,0,-.43,0,kb));infPut('shi',F.L)}}
+/* the far man baked from the jointed parts in two walking poses (left / right foot forward, 0.25 rad stride): two draws per material, no sliding at any range */
+noRng(()=>{const bake=ph=>{const u={v:.36,ph,pk:0,kk:0,df:0,fT:-1e9};IFM.B.identity();IFM.bake=[];infLimbs(u,0,0);const by=new Map();
+  for(const[k,M]of IFM.bake)for(const[g,m]of INFP[k]){if(!by.has(m))by.set(m,[]);by.get(m).push(g.clone().applyMatrix4(M))}IFM.bake=null;return[...by].map(([m,gs])=>[ekMerge(gs),m])};
+ INFP.farA=bake(Math.PI/2);INFP.farB=bake(Math.PI*1.5)});
+/* draw: gait phase, LOD by apparent distance, contact blob under each man */
+function infDraw(dt){let n=0;const L=[];for(const t of dft)if(t.men&&t.g.parent&&t.g.visible!==false)for(const u of t.men)L.push(u);
+ if(!L.length&&!INF.ms.length)return;if(L.length>INF.cap)infGrow(Math.max(64,2*L.length));
+ for(const o of INF.ms)if(!o.parent)sc.add(o);for(const k in INF.P)IFM.n[k]=0;
+ const zf=Math.tan(cam.fov*Math.PI/360)/Math.tan(Math.PI/6),cx=cam.position.x,cz=cam.position.z,b=INF.P.blob[0];
+ for(const u of L){if(!(u.hp<=0)&&!u.dT)u.ph+=u.v*dt/(u.v>2?3.6:2.7)*6.283;const near=Math.hypot(u.x-cx,u.z-cz)*zf<INF.lod;infPose(u,near);
+  if(!u.dT){const p=u.pk;IFM.Q.setFromAxisAngle(IFM.U,u.h);IFM.X.compose(IFM.V.set(u.x,H(u.x,u.z)+.07,u.z),IFM.Q,IFM.S.set(1.4+2*p,1,1.3));b.setMatrixAt(n++,IFM.X)}}
+ for(const k in INF.P)for(const o of INF.P[k]){o.count=k==='blob'?n:IFM.n[k];o.instanceMatrix.needsUpdate=true}}
+{const _s=step;step=function(dt,draw){_s(dt,draw);if(RUNS&&draw!==false)infDraw(dt)}}
+/* night glow (r84 flares / Thermal sight, r89 faint sight glow): one glow per living man instead of one at the section's anchor */
+{const _ig=ilmGlow;ilmGlow=function(){_ig.apply(this,arguments);for(const t of dft){if(!t.men)continue;const g=t.ilm,on=!!(g&&g.visible&&t.alive);if(g)g.visible=false;
+  for(const u of t.men){const v=on&&!(u.hp<=0);if(!u.gl){if(!v)continue;u.gl=noRng(()=>new THREE.Sprite(g.material));u.gl.renderOrder=6;t.g.add(u.gl)}
+   u.gl.visible=v;if(v){const k=g.scale.x;u.gl.material=g.material;u.gl.position.copy(u.m.position);u.gl.position.y+=u.pk>.5?.6:1.8;u.gl.scale.set(k,k,1)}}}}}
 /* ================= Post-10.0 (BGGB): Lake biome (plans/lake/lake-design.md rev 1, 2026-12-15, awaiting Brenton's OK). One big lake between the hide
    cluster and the outer ring (semi-axes 420-600 x 200-300 m, shore wobble +/-18%), half the worlds add a second round lake off one end with a 60-120 m
    isthmus. Shelf 0-25 m from shore 0-1.2 m deep, then 3.5-5.5 m by 90 m in (Fording kit needed). Places within 60 m of the shore move out to 60-90 m
